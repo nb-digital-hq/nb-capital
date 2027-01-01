@@ -1,0 +1,1417 @@
+{
+  "version": 1,
+  "tablas": [
+    {
+      "tabla": "user_profiles",
+      "entidad": "perfil",
+      "clave": "id",
+      "unico": true,
+      "publicar_si": null,
+      "columnas": [
+        {
+          "nombre": "name",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "base_currency",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "country_code",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "payday_days_json",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "emergency_months_goal",
+          "tipo": "entero",
+          "nulo": false
+        }
+      ],
+      "referencias": {},
+      "natural": [
+        {
+          "columnas": [],
+          "excepto": {}
+        }
+      ]
+    },
+    {
+      "tabla": "accounts",
+      "entidad": "cuenta",
+      "clave": "id",
+      "unico": false,
+      "publicar_si": null,
+      "columnas": [
+        {
+          "nombre": "name",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "kind",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "institution",
+          "tipo": "texto",
+          "nulo": true
+        },
+        {
+          "nombre": "currency",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "opening_balance_minor",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "credit_limit_minor",
+          "tipo": "entero",
+          "nulo": true
+        },
+        {
+          "nombre": "statement_day",
+          "tipo": "entero",
+          "nulo": true
+        },
+        {
+          "nombre": "due_day",
+          "tipo": "entero",
+          "nulo": true
+        },
+        {
+          "nombre": "annual_rate_bp",
+          "tipo": "entero",
+          "nulo": true
+        },
+        {
+          "nombre": "handling_fee_minor",
+          "tipo": "entero",
+          "nulo": true
+        },
+        {
+          "nombre": "last_four",
+          "tipo": "texto",
+          "nulo": true
+        },
+        {
+          "nombre": "include_in_net_worth",
+          "tipo": "booleano",
+          "nulo": false
+        },
+        {
+          "nombre": "archived",
+          "tipo": "booleano",
+          "nulo": false
+        },
+        {
+          "nombre": "sort_order",
+          "tipo": "entero",
+          "nulo": false
+        }
+      ],
+      "referencias": {},
+      "natural": [
+        {
+          "columnas": [
+            "name",
+            "kind",
+            "currency"
+          ],
+          "excepto": {}
+        }
+      ]
+    },
+    {
+      "tabla": "categories",
+      "entidad": "categoria",
+      "clave": "id",
+      "unico": false,
+      "publicar_si": null,
+      "columnas": [
+        {
+          "nombre": "name",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "kind",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "icon",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "system_key",
+          "tipo": "texto",
+          "nulo": true
+        },
+        {
+          "nombre": "archived",
+          "tipo": "booleano",
+          "nulo": false
+        }
+      ],
+      "referencias": {},
+      "natural": [
+        {
+          "columnas": [
+            "system_key"
+          ],
+          "excepto": {}
+        },
+        {
+          "columnas": [
+            "name",
+            "kind"
+          ],
+          "excepto": {}
+        }
+      ]
+    },
+    {
+      "tabla": "pockets",
+      "entidad": "bolsillo",
+      "clave": "id",
+      "unico": false,
+      "publicar_si": null,
+      "columnas": [
+        {
+          "nombre": "name",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "kind",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "monthly_target_minor",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "icon",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "rollover",
+          "tipo": "booleano",
+          "nulo": false
+        },
+        {
+          "nombre": "archived",
+          "tipo": "booleano",
+          "nulo": false
+        },
+        {
+          "nombre": "sort_order",
+          "tipo": "entero",
+          "nulo": false
+        }
+      ],
+      "referencias": {},
+      "natural": [
+        {
+          "columnas": [
+            "name"
+          ],
+          "excepto": {}
+        }
+      ]
+    },
+    {
+      "tabla": "payroll_rules",
+      "entidad": "regla_nomina",
+      "clave": "id",
+      "unico": false,
+      "publicar_si": null,
+      "columnas": [
+        {
+          "nombre": "pocket_id",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "mode",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "value",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "sort_order",
+          "tipo": "entero",
+          "nulo": false
+        }
+      ],
+      "referencias": {
+        "pocket_id": "pockets"
+      },
+      "natural": []
+    },
+    {
+      "tabla": "transactions",
+      "entidad": "movimiento",
+      "clave": "id",
+      "unico": false,
+      "publicar_si": null,
+      "columnas": [
+        {
+          "nombre": "account_id",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "kind",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "amount_minor",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "currency",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "occurred_on",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "description",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "merchant",
+          "tipo": "texto",
+          "nulo": true
+        },
+        {
+          "nombre": "category_id",
+          "tipo": "entero",
+          "nulo": true
+        },
+        {
+          "nombre": "pocket_id",
+          "tipo": "entero",
+          "nulo": true
+        },
+        {
+          "nombre": "counter_account_id",
+          "tipo": "entero",
+          "nulo": true
+        },
+        {
+          "nombre": "transfer_group",
+          "tipo": "texto",
+          "nulo": true
+        },
+        {
+          "nombre": "installments",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "source",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "fingerprint",
+          "tipo": "texto",
+          "nulo": true
+        },
+        {
+          "nombre": "tax_document_id",
+          "tipo": "texto",
+          "nulo": true
+        },
+        {
+          "nombre": "notes",
+          "tipo": "texto",
+          "nulo": true
+        },
+        {
+          "nombre": "pending",
+          "tipo": "booleano",
+          "nulo": false
+        }
+      ],
+      "referencias": {
+        "account_id": "accounts",
+        "category_id": "categories",
+        "pocket_id": "pockets",
+        "counter_account_id": "accounts"
+      },
+      "natural": [
+        {
+          "excepto": {
+            "fingerprint": null
+          },
+          "columnas": [
+            "account_id",
+            "fingerprint"
+          ]
+        }
+      ]
+    },
+    {
+      "tabla": "pocket_movements",
+      "entidad": "movimiento_bolsillo",
+      "clave": "id",
+      "unico": false,
+      "publicar_si": null,
+      "columnas": [
+        {
+          "nombre": "pocket_id",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "amount_minor",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "occurred_on",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "reason",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "transaction_id",
+          "tipo": "entero",
+          "nulo": true
+        },
+        {
+          "nombre": "note",
+          "tipo": "texto",
+          "nulo": true
+        }
+      ],
+      "referencias": {
+        "pocket_id": "pockets",
+        "transaction_id": "transactions"
+      },
+      "natural": []
+    },
+    {
+      "tabla": "goals",
+      "entidad": "meta",
+      "clave": "id",
+      "unico": false,
+      "publicar_si": null,
+      "columnas": [
+        {
+          "nombre": "title",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "story",
+          "tipo": "texto",
+          "nulo": true
+        },
+        {
+          "nombre": "target_minor",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "currency",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "deadline_on",
+          "tipo": "texto",
+          "nulo": true
+        },
+        {
+          "nombre": "pocket_id",
+          "tipo": "entero",
+          "nulo": true
+        },
+        {
+          "nombre": "cadence",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "achieved_at",
+          "tipo": "texto",
+          "nulo": true
+        },
+        {
+          "nombre": "archived",
+          "tipo": "booleano",
+          "nulo": false
+        }
+      ],
+      "referencias": {
+        "pocket_id": "pockets"
+      },
+      "natural": []
+    },
+    {
+      "tabla": "goal_milestones",
+      "entidad": "hito",
+      "clave": "id",
+      "unico": false,
+      "publicar_si": null,
+      "columnas": [
+        {
+          "nombre": "goal_id",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "title",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "amount_minor",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "due_on",
+          "tipo": "texto",
+          "nulo": true
+        },
+        {
+          "nombre": "done_at",
+          "tipo": "texto",
+          "nulo": true
+        }
+      ],
+      "referencias": {
+        "goal_id": "goals"
+      },
+      "natural": []
+    },
+    {
+      "tabla": "wishes",
+      "entidad": "deseo",
+      "clave": "id",
+      "unico": false,
+      "publicar_si": null,
+      "columnas": [
+        {
+          "nombre": "title",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "price_minor",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "currency",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "priority",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "need_level",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "pocket_id",
+          "tipo": "entero",
+          "nulo": true
+        },
+        {
+          "nombre": "wanted_by",
+          "tipo": "texto",
+          "nulo": true
+        },
+        {
+          "nombre": "bought_at",
+          "tipo": "texto",
+          "nulo": true
+        },
+        {
+          "nombre": "discarded_at",
+          "tipo": "texto",
+          "nulo": true
+        }
+      ],
+      "referencias": {
+        "pocket_id": "pockets"
+      },
+      "natural": []
+    },
+    {
+      "tabla": "debts",
+      "entidad": "deuda",
+      "clave": "id",
+      "unico": false,
+      "publicar_si": null,
+      "columnas": [
+        {
+          "nombre": "name",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "lender",
+          "tipo": "texto",
+          "nulo": true
+        },
+        {
+          "nombre": "kind",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "principal_minor",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "balance_minor",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "currency",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "annual_rate_bp",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "min_payment_minor",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "due_day",
+          "tipo": "entero",
+          "nulo": true
+        },
+        {
+          "nombre": "term_months",
+          "tipo": "entero",
+          "nulo": true
+        },
+        {
+          "nombre": "started_on",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "account_id",
+          "tipo": "entero",
+          "nulo": true
+        },
+        {
+          "nombre": "closed_at",
+          "tipo": "texto",
+          "nulo": true
+        }
+      ],
+      "referencias": {
+        "account_id": "accounts"
+      },
+      "natural": []
+    },
+    {
+      "tabla": "debt_payments",
+      "entidad": "abono_deuda",
+      "clave": "id",
+      "unico": false,
+      "publicar_si": null,
+      "columnas": [
+        {
+          "nombre": "debt_id",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "amount_minor",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "extra_minor",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "interest_minor",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "paid_on",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "transaction_id",
+          "tipo": "entero",
+          "nulo": true
+        }
+      ],
+      "referencias": {
+        "debt_id": "debts",
+        "transaction_id": "transactions"
+      },
+      "natural": []
+    },
+    {
+      "tabla": "term_deposits",
+      "entidad": "cdt",
+      "clave": "id",
+      "unico": false,
+      "publicar_si": null,
+      "columnas": [
+        {
+          "nombre": "institution",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "principal_minor",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "currency",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "annual_rate_bp",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "term_days",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "withholding_bp",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "opened_on",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "auto_renew",
+          "tipo": "booleano",
+          "nulo": false
+        },
+        {
+          "nombre": "closed_at",
+          "tipo": "texto",
+          "nulo": true
+        }
+      ],
+      "referencias": {},
+      "natural": []
+    },
+    {
+      "tabla": "investments",
+      "entidad": "inversion",
+      "clave": "id",
+      "unico": false,
+      "publicar_si": null,
+      "columnas": [
+        {
+          "nombre": "symbol",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "name",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "kind",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "currency",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "last_price_at",
+          "tipo": "texto",
+          "nulo": true
+        },
+        {
+          "nombre": "quote_online",
+          "tipo": "booleano",
+          "nulo": false
+        },
+        {
+          "nombre": "archived",
+          "tipo": "booleano",
+          "nulo": false
+        },
+        {
+          "nombre": "last_price_e8",
+          "tipo": "entero",
+          "nulo": true
+        }
+      ],
+      "referencias": {},
+      "natural": [
+        {
+          "columnas": [
+            "symbol",
+            "kind"
+          ],
+          "excepto": {}
+        }
+      ]
+    },
+    {
+      "tabla": "investment_trades",
+      "entidad": "operacion_inversion",
+      "clave": "id",
+      "unico": false,
+      "publicar_si": null,
+      "columnas": [
+        {
+          "nombre": "investment_id",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "side",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "occurred_on",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "note",
+          "tipo": "texto",
+          "nulo": true
+        },
+        {
+          "nombre": "quantity_e8",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "price_e8",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "fee_minor",
+          "tipo": "entero",
+          "nulo": false
+        }
+      ],
+      "referencias": {
+        "investment_id": "investments"
+      },
+      "natural": []
+    },
+    {
+      "tabla": "assets",
+      "entidad": "activo",
+      "clave": "id",
+      "unico": false,
+      "publicar_si": null,
+      "columnas": [
+        {
+          "nombre": "name",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "kind",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "value_minor",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "currency",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "acquired_on",
+          "tipo": "texto",
+          "nulo": true
+        },
+        {
+          "nombre": "notes",
+          "tipo": "texto",
+          "nulo": true
+        },
+        {
+          "nombre": "rented",
+          "tipo": "booleano",
+          "nulo": false
+        },
+        {
+          "nombre": "archived",
+          "tipo": "booleano",
+          "nulo": false
+        }
+      ],
+      "referencias": {},
+      "natural": []
+    },
+    {
+      "tabla": "asset_entries",
+      "entidad": "registro_activo",
+      "clave": "id",
+      "unico": false,
+      "publicar_si": null,
+      "columnas": [
+        {
+          "nombre": "asset_id",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "kind",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "amount_minor",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "occurred_on",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "note",
+          "tipo": "texto",
+          "nulo": true
+        }
+      ],
+      "referencias": {
+        "asset_id": "assets"
+      },
+      "natural": []
+    },
+    {
+      "tabla": "notebook_clients",
+      "entidad": "cliente",
+      "clave": "id",
+      "unico": false,
+      "publicar_si": null,
+      "columnas": [
+        {
+          "nombre": "name",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "phone",
+          "tipo": "texto",
+          "nulo": true
+        },
+        {
+          "nombre": "notes",
+          "tipo": "texto",
+          "nulo": true
+        },
+        {
+          "nombre": "archived",
+          "tipo": "booleano",
+          "nulo": false
+        }
+      ],
+      "referencias": {},
+      "natural": []
+    },
+    {
+      "tabla": "notebook_deals",
+      "entidad": "acuerdo",
+      "clave": "id",
+      "unico": false,
+      "publicar_si": null,
+      "columnas": [
+        {
+          "nombre": "client_id",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "kind",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "description",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "total_minor",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "currency",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "interest_bp",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "installments",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "frequency_days",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "start_on",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "closed_at",
+          "tipo": "texto",
+          "nulo": true
+        }
+      ],
+      "referencias": {
+        "client_id": "notebook_clients"
+      },
+      "natural": []
+    },
+    {
+      "tabla": "notebook_payments",
+      "entidad": "abono",
+      "clave": "id",
+      "unico": false,
+      "publicar_si": null,
+      "columnas": [
+        {
+          "nombre": "deal_id",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "amount_minor",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "paid_on",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "note",
+          "tipo": "texto",
+          "nulo": true
+        }
+      ],
+      "referencias": {
+        "deal_id": "notebook_deals"
+      },
+      "natural": []
+    },
+    {
+      "tabla": "split_groups",
+      "entidad": "grupo",
+      "clave": "id",
+      "unico": false,
+      "publicar_si": null,
+      "columnas": [
+        {
+          "nombre": "name",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "currency",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "kind",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "closed_at",
+          "tipo": "texto",
+          "nulo": true
+        }
+      ],
+      "referencias": {},
+      "natural": []
+    },
+    {
+      "tabla": "split_members",
+      "entidad": "integrante",
+      "clave": "id",
+      "unico": false,
+      "publicar_si": null,
+      "columnas": [
+        {
+          "nombre": "group_id",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "name",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "is_me",
+          "tipo": "booleano",
+          "nulo": false
+        }
+      ],
+      "referencias": {
+        "group_id": "split_groups"
+      },
+      "natural": []
+    },
+    {
+      "tabla": "split_expenses",
+      "entidad": "gasto_grupal",
+      "clave": "id",
+      "unico": false,
+      "publicar_si": null,
+      "columnas": [
+        {
+          "nombre": "group_id",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "payer_id",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "description",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "amount_minor",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "occurred_on",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "split_mode",
+          "tipo": "texto",
+          "nulo": false
+        }
+      ],
+      "referencias": {
+        "group_id": "split_groups",
+        "payer_id": "split_members"
+      },
+      "natural": []
+    },
+    {
+      "tabla": "split_shares",
+      "entidad": "parte",
+      "clave": "id",
+      "unico": false,
+      "publicar_si": null,
+      "columnas": [
+        {
+          "nombre": "expense_id",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "member_id",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "share_minor",
+          "tipo": "entero",
+          "nulo": false
+        }
+      ],
+      "referencias": {
+        "expense_id": "split_expenses",
+        "member_id": "split_members"
+      },
+      "natural": []
+    },
+    {
+      "tabla": "subscriptions",
+      "entidad": "suscripcion",
+      "clave": "id",
+      "unico": false,
+      "publicar_si": null,
+      "columnas": [
+        {
+          "nombre": "name",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "amount_minor",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "currency",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "cycle",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "next_charge_on",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "trial_ends_on",
+          "tipo": "texto",
+          "nulo": true
+        },
+        {
+          "nombre": "account_id",
+          "tipo": "entero",
+          "nulo": true
+        },
+        {
+          "nombre": "category_id",
+          "tipo": "entero",
+          "nulo": true
+        },
+        {
+          "nombre": "remind_days_before",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "cancelled_on",
+          "tipo": "texto",
+          "nulo": true
+        }
+      ],
+      "referencias": {
+        "account_id": "accounts",
+        "category_id": "categories"
+      },
+      "natural": []
+    },
+    {
+      "tabla": "products",
+      "entidad": "producto",
+      "clave": "id",
+      "unico": false,
+      "publicar_si": null,
+      "columnas": [
+        {
+          "nombre": "name",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "brand",
+          "tipo": "texto",
+          "nulo": true
+        },
+        {
+          "nombre": "unit",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "barcode",
+          "tipo": "texto",
+          "nulo": true
+        }
+      ],
+      "referencias": {},
+      "natural": [
+        {
+          "columnas": [
+            "barcode"
+          ],
+          "excepto": {}
+        },
+        {
+          "columnas": [
+            "name",
+            "brand",
+            "unit"
+          ],
+          "excepto": {}
+        }
+      ]
+    },
+    {
+      "tabla": "price_observations",
+      "entidad": "precio",
+      "clave": "id",
+      "unico": false,
+      "publicar_si": null,
+      "columnas": [
+        {
+          "nombre": "product_id",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "store",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "price_minor",
+          "tipo": "entero",
+          "nulo": false
+        },
+        {
+          "nombre": "currency",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "quantity",
+          "tipo": "real",
+          "nulo": false
+        },
+        {
+          "nombre": "observed_on",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "source",
+          "tipo": "texto",
+          "nulo": false
+        }
+      ],
+      "referencias": {
+        "product_id": "products"
+      },
+      "natural": []
+    },
+    {
+      "tabla": "exchange_rates",
+      "entidad": "tasa",
+      "clave": "id",
+      "unico": false,
+      "publicar_si": null,
+      "columnas": [
+        {
+          "nombre": "currency",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "base",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "rate",
+          "tipo": "real",
+          "nulo": false
+        },
+        {
+          "nombre": "as_of",
+          "tipo": "texto",
+          "nulo": false
+        },
+        {
+          "nombre": "source",
+          "tipo": "texto",
+          "nulo": false
+        }
+      ],
+      "referencias": {},
+      "natural": [
+        {
+          "columnas": [
+            "currency",
+            "base",
+            "as_of"
+          ],
+          "excepto": {}
+        }
+      ]
+    }
+  ]
+}

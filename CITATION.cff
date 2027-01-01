@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+title: "NB Capital"
+abstract: >-
+  Local-first personal finance desktop application: forensic import of bank statements, envelopes with one-click
+  payroll split, goals, debt payoff strategies, credit cards and term deposits, investments, a loans notebook for
+  small businesses, shared expenses, subscriptions and a financial lab, synced over the local network with NB
+  Capital Mobile, with no account, no bank credentials and no telemetry.
+type: software
+authors:
+  - name: "NB Digital"
+  - name: "The NB Capital Authors"
+version: "1.0.0"
+license: Apache-2.0
+repository-code: "https://github.com/nb-digital-hq/nb-capital"
+keywords:
+  - local-first
+  - personal-finance
+  - budgeting
+  - envelopes
+  - debt
+  - privacy
+  - tauri
+  - rust
+  - svelte
+date-released: 2026-12-31

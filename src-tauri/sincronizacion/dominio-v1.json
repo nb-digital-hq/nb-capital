@@ -1,0 +1,202 @@
+{
+  "version": 1,
+  "nota": "Fuente única de los adaptadores de sincronización. Se resuelve con scripts/generar-sincronizacion.mjs.",
+  "tablas": [
+    {
+      "tabla": "user_profiles",
+      "entidad": "perfil",
+      "unico": true,
+      "locales": ["avatar_path", "created_at", "discreet_notifications", "theme_mode"]
+    },
+    {
+      "tabla": "accounts",
+      "entidad": "cuenta",
+      "natural": [["name", "kind", "currency"]],
+      "locales": ["created_at"]
+    },
+    {
+      "tabla": "categories",
+      "entidad": "categoria",
+      "locales": ["parent_id"],
+      "natural": [["system_key"], ["name", "kind"]]
+    },
+    {
+      "tabla": "pockets",
+      "entidad": "bolsillo",
+      "natural": [["name"]],
+      "locales": ["balance_minor", "created_at"]
+    },
+    {
+      "tabla": "payroll_rules",
+      "entidad": "regla_nomina",
+      "referencias": {
+        "pocket_id": "pockets"
+      }
+    },
+    {
+      "tabla": "transactions",
+      "entidad": "movimiento",
+      "locales": ["created_at", "import_batch_id"],
+      "referencias": {
+        "account_id": "accounts",
+        "category_id": "categories",
+        "pocket_id": "pockets",
+        "counter_account_id": "accounts"
+      },
+      "natural": [{ "columnas": ["account_id", "fingerprint"], "excepto": { "fingerprint": null } }]
+    },
+    {
+      "tabla": "pocket_movements",
+      "entidad": "movimiento_bolsillo",
+      "referencias": {
+        "pocket_id": "pockets",
+        "transaction_id": "transactions"
+      }
+    },
+    {
+      "tabla": "goals",
+      "entidad": "meta",
+      "locales": ["board_x", "board_y", "created_at", "image_path"],
+      "referencias": {
+        "pocket_id": "pockets"
+      }
+    },
+    {
+      "tabla": "goal_milestones",
+      "entidad": "hito",
+      "referencias": {
+        "goal_id": "goals"
+      }
+    },
+    {
+      "tabla": "wishes",
+      "entidad": "deseo",
+      "referencias": {
+        "pocket_id": "pockets"
+      },
+      "locales": ["created_at"]
+    },
+    {
+      "tabla": "debts",
+      "entidad": "deuda",
+      "referencias": {
+        "account_id": "accounts"
+      },
+      "locales": ["created_at"]
+    },
+    {
+      "tabla": "debt_payments",
+      "entidad": "abono_deuda",
+      "referencias": {
+        "debt_id": "debts",
+        "transaction_id": "transactions"
+      }
+    },
+    {
+      "tabla": "term_deposits",
+      "entidad": "cdt",
+      "locales": ["created_at"]
+    },
+    {
+      "tabla": "investments",
+      "entidad": "inversion",
+      "natural": [["symbol", "kind"]],
+      "locales": ["created_at"]
+    },
+    {
+      "tabla": "investment_trades",
+      "entidad": "operacion_inversion",
+      "referencias": {
+        "investment_id": "investments"
+      }
+    },
+    {
+      "tabla": "assets",
+      "entidad": "activo",
+      "locales": ["created_at"]
+    },
+    {
+      "tabla": "asset_entries",
+      "entidad": "registro_activo",
+      "referencias": {
+        "asset_id": "assets"
+      }
+    },
+    {
+      "tabla": "notebook_clients",
+      "entidad": "cliente",
+      "locales": ["created_at"]
+    },
+    {
+      "tabla": "notebook_deals",
+      "entidad": "acuerdo",
+      "referencias": {
+        "client_id": "notebook_clients"
+      },
+      "locales": ["created_at"]
+    },
+    {
+      "tabla": "notebook_payments",
+      "entidad": "abono",
+      "referencias": {
+        "deal_id": "notebook_deals"
+      }
+    },
+    {
+      "tabla": "split_groups",
+      "entidad": "grupo",
+      "locales": ["created_at"]
+    },
+    {
+      "tabla": "split_members",
+      "entidad": "integrante",
+      "referencias": {
+        "group_id": "split_groups"
+      }
+    },
+    {
+      "tabla": "split_expenses",
+      "entidad": "gasto_grupal",
+      "referencias": {
+        "group_id": "split_groups",
+        "payer_id": "split_members"
+      }
+    },
+    {
+      "tabla": "split_shares",
+      "entidad": "parte",
+      "referencias": {
+        "expense_id": "split_expenses",
+        "member_id": "split_members"
+      }
+    },
+    {
+      "tabla": "subscriptions",
+      "entidad": "suscripcion",
+      "referencias": {
+        "account_id": "accounts",
+        "category_id": "categories"
+      },
+      "locales": ["created_at"]
+    },
+    {
+      "tabla": "products",
+      "entidad": "producto",
+      "natural": [["barcode"], ["name", "brand", "unit"]],
+      "locales": ["created_at"]
+    },
+    {
+      "tabla": "price_observations",
+      "entidad": "precio",
+      "referencias": {
+        "product_id": "products"
+      }
+    },
+    {
+      "tabla": "exchange_rates",
+      "entidad": "tasa",
+      "natural": [["currency", "base", "as_of"]]
+    }
+  ],
+  "locales": ["import_batches", "preferencias", "instalacion", "esc_revision_de_recursos"]
+}

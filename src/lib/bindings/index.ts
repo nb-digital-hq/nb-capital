@@ -1,0 +1,113 @@
+/**
+ * Tipos generados desde Rust por `ts-rs`.
+ *
+ * **No se editan a mano.** Se regeneran con `pnpm check:bindings`, que además
+ * falla si regenerarlos cambia su contenido: eso significaría que alguien cambió
+ * un tipo del puente sin regenerar.
+ *
+ * Ver `docs/adr/README.md`.
+ */
+
+export type { Abono } from './Abono';
+export type { Activo } from './Activo';
+export type { Actualizacion } from './Actualizacion';
+export type { Acuerdo } from './Acuerdo';
+export type { AjustesAvisos } from './AjustesAvisos';
+export type { Amortizacion } from './Amortizacion';
+export type { Apariencia } from './Apariencia';
+export type { AvisoEscritorio } from './AvisoEscritorio';
+export type { Bienvenida } from './Bienvenida';
+export type { Bolsillo } from './Bolsillo';
+export type { Borrador } from './Borrador';
+export type { CambioFrecuenciaCopia } from './CambioFrecuenciaCopia';
+export type { CambioPerfil } from './CambioPerfil';
+export type { CampoEnConflicto } from './CampoEnConflicto';
+export type { Candidata } from './Candidata';
+export type { Categoria } from './Categoria';
+export type { Cdt } from './Cdt';
+export type { Cliente } from './Cliente';
+export type { CompraSemana } from './CompraSemana';
+export type { Conflicto } from './Conflicto';
+export type { CostoAvance } from './CostoAvance';
+export type { CostoCuotas } from './CostoCuotas';
+export type { Crecimiento } from './Crecimiento';
+export type { Cuenta } from './Cuenta';
+export type { Cuota } from './Cuota';
+export type { Deseo } from './Deseo';
+export type { Deuda } from './Deuda';
+export type { Eleccion } from './Eleccion';
+export type { EstadoEnlace } from './EstadoEnlace';
+export type { EstadoEnlaceHub } from './EstadoEnlaceHub';
+export type { EstadoEntrada } from './EstadoEntrada';
+export type { EstadoLlave } from './EstadoLlave';
+export type { EstadoPuente } from './EstadoPuente';
+export type { EstadoRed } from './EstadoRed';
+export type { EstadoSuite } from './EstadoSuite';
+export type { Estrategia } from './Estrategia';
+export type { FacturaQr } from './FacturaQr';
+export type { FilaAmortizacion } from './FilaAmortizacion';
+export type { FilaImportada } from './FilaImportada';
+export type { Filtro } from './Filtro';
+export type { FrecuenciaCopia } from './FrecuenciaCopia';
+export type { GastoGrupal } from './GastoGrupal';
+export type { Grupo } from './Grupo';
+export type { Hallazgo } from './Hallazgo';
+export type { Hito } from './Hito';
+export type { ImpactoAbono } from './ImpactoAbono';
+export type { ImpactoAbonoCapital } from './ImpactoAbonoCapital';
+export type { InformeDeSalud } from './InformeDeSalud';
+export type { Inspeccion } from './Inspeccion';
+export type { Integrante } from './Integrante';
+export type { Inversion } from './Inversion';
+export type { InvitacionEnlace } from './InvitacionEnlace';
+export type { Liquidacion } from './Liquidacion';
+export type { Luz } from './Luz';
+export type { Mes } from './Mes';
+export type { Meta } from './Meta';
+export type { Movimiento } from './Movimiento';
+export type { NuevaCategoria } from './NuevaCategoria';
+export type { NuevaCuenta } from './NuevaCuenta';
+export type { NuevaDeuda } from './NuevaDeuda';
+export type { NuevaInversion } from './NuevaInversion';
+export type { NuevaMeta } from './NuevaMeta';
+export type { NuevaOperacion } from './NuevaOperacion';
+export type { NuevaSuscripcion } from './NuevaSuscripcion';
+export type { NuevoActivo } from './NuevoActivo';
+export type { NuevoAcuerdo } from './NuevoAcuerdo';
+export type { NuevoBolsillo } from './NuevoBolsillo';
+export type { NuevoCdt } from './NuevoCdt';
+export type { NuevoCliente } from './NuevoCliente';
+export type { NuevoDeseo } from './NuevoDeseo';
+export type { NuevoGastoGrupal } from './NuevoGastoGrupal';
+export type { NuevoGrupo } from './NuevoGrupo';
+export type { NuevoMovimiento } from './NuevoMovimiento';
+export type { NuevoPrecio } from './NuevoPrecio';
+export type { Observacion } from './Observacion';
+export type { Operacion } from './Operacion';
+export type { Pagina } from './Pagina';
+export type { Panel } from './Panel';
+export type { ParEnlazado } from './ParEnlazado';
+export type { Perfil } from './Perfil';
+export type { PermisosRed } from './PermisosRed';
+export type { Plan } from './Plan';
+export type { PoliticaDeRed } from './PoliticaDeRed';
+export type { PorCategoria } from './PorCategoria';
+export type { Posicion } from './Posicion';
+export type { Producto } from './Producto';
+export type { Registro } from './Registro';
+export type { Regla } from './Regla';
+export type { RevisionCopia } from './RevisionCopia';
+export type { ScErrorPayload } from './ScErrorPayload';
+export type { Servicio } from './Servicio';
+export type { SolicitudHub } from './SolicitudHub';
+export type { Sugerencia } from './Sugerencia';
+export type { Suscripcion } from './Suscripcion';
+export type { Tarjeta } from './Tarjeta';
+export type { Tasa } from './Tasa';
+export type { TextosLista } from './TextosLista';
+export type { TipoVencimiento } from './TipoVencimiento';
+export type { Transferencia } from './Transferencia';
+export type { Vencimiento } from './Vencimiento';
+export type { VistaPrevia } from './VistaPrevia';
+export type { Wrapped } from './Wrapped';
+export * from './errorCodes';
