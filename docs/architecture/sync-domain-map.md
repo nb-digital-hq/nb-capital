@@ -3,7 +3,7 @@
 > **Estado:** Aplicable. Implementado en `sincronizacion/dominio-v1.json` y sus adaptadores en ambos propietarios.
 
 El [sobre de transporte](sync-contract.md) no es una representación válida de cualquier fila SQLite. Esta matriz
-parte de las 28 tablas compartidas del esquema de NB Capital y de las tablas exclusivas del escritorio. Define las
+parte de las 38 tablas compartidas del esquema de NB Capital y de las tablas exclusivas del escritorio. Define las
 fronteras que comprueban los adaptadores.
 
 ## Agregados y referencias
@@ -42,6 +42,16 @@ estables y se resuelven antes de confirmar. Una referencia ausente no permite cr
 | `products` | `producto` | — | `created_at` | (barcode); (name, brand, unit) |
 | `price_observations` | `precio` | `product_id`→`products` | — | — |
 | `exchange_rates` | `tasa` | — | — | (currency, base, as_of) |
+| `future_decisions` | `decision_futura` | `debt_id`→`debts` | `created_at` | — |
+| `future_assumptions` | `supuestos_futuro` | — | — | — |
+| `month_closes` | `cierre_mes` | — | — | (month) |
+| `finding_reviews` | `aviso_revisado` | — | — | (fingerprint) |
+| `shop_profiles` | `negocio` | `account_id`→`accounts` | — | — |
+| `shop_products` | `articulo` | — | `created_at` | (name, currency) |
+| `shop_stock_entries` | `entrada_mercancia` | `product_id`→`shop_products` | — | — |
+| `shop_sales` | `venta` | `client_id`→`notebook_clients`, `deal_id`→`notebook_deals`, `transaction_id`→`transactions` | — | — |
+| `shop_sale_items` | `articulo_vendido` | `sale_id`→`shop_sales`, `product_id`→`shop_products` | — | — |
+| `shop_day_closes` | `caja_dia` | — | — | (day) |
 
 Exclusivas del escritorio, nunca se envían: `import_batches`, `preferencias`, `instalacion`, `esc_revision_de_recursos`.
 

@@ -21,12 +21,12 @@ la preferencia de movimiento reducido suprimen transiciones y sombras innecesari
 ## Distribución por tarea
 
 La cabecera ofrece la búsqueda de movimientos y el botón **Nuevo movimiento**; la consulta vive en memoria y no entra
-en URL, almacenamiento web ni registros. El lateral agrupa once espacios en cuatro secciones
+en URL, almacenamiento web ni registros. El lateral agrupa quince espacios en cinco secciones
 ([ADR-007](../adr/007-information-architecture.md)), con Perfil y Ajustes al pie. El Panel prioriza patrimonio,
 flujo del mes y vencimientos próximos; los hallazgos y la agenda completa se abren en cajones. Un dato que falta (por
 ejemplo, una tasa de cambio) se presenta como ausente, nunca como cero.
 
-Cuentas, Metas, Inversiones, Suscripciones, Laboratorio y Perfil agrupan tareas con pestañas navegables por teclado.
+Cuentas, Metas, Inversiones, El Mostrador, Suscripciones, Laboratorio y Perfil agrupan tareas con pestañas navegables por teclado.
 Ajustes usa navegación interna, con un índice horizontal desplazable en ancho compacto, y muestras de los temas de la
 suite agrupadas por aplicación. Los formularios conservan sus validaciones y las escrituras confirmadas siguen siendo
 la fuente de estado. Cada vista se carga cuando se necesita, con estado de carga, error canónico y reintento. El
@@ -35,6 +35,9 @@ presupuesto de arranque sigue siendo 250 KiB.
 El tablero de metas se ordena arrastrando y también con el teclado (flechas, Mayús + flecha para pasos largos); su
 posición se guarda al soltar. Los recibos en imagen se dibujan en un lienzo y se copian al portapapeles sin pasar
 por disco.
+
+La barra superior oculta los montos de toda la aplicación con un toque (`core/privacidad.svelte.ts`). Lo aplica `dinero()`,
+de modo que una vista nueva lo respeta sin hacer nada; los recibos y los precios del catálogo piden `siempre`.
 
 ### Botones, diálogos y revisión del enlace
 

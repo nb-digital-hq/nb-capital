@@ -37,6 +37,10 @@ the NB Digital suite.
 | Area                                 | What you get                                                                                                                                                                                                                                                                                                                                                  |
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Dashboard**                        | Net worth across currencies, this month's cash flow, where the money goes, what is due in the next two weeks, your emergency fund in months, and personal inflation by category                                                                                                                                                                               |
+| **Your future**                      | A line that carries your real money forward: drop a home, a car, a new job or a baby on it, move them to another date and compare two plans; "up close" shows the tightest day of the next sixty                                                                                                                                                              |
+| **The money river**                  | Everything that came in and where it went, as a river whose width is the amount, month by month or branch by branch                                                                                                                                                                                                                                           |
+| **Month close**                      | Six short steps to leave the month in order: uncategorized, repeated charges, subscriptions that went up, envelopes and what comes next. No streaks, no scores                                                                                                                                                                                                |
+| **The Counter**                      | For people who sell: catalog with photos, sales in two taps, change, stock, margins, credit through The Notebook, the daily till and receipts with your logo. Not electronic invoicing                                                                                                                                                                        |
 | **Forensic statements**              | Import CSV, OFX and PDF statements locally, with preview and no duplicates; read Colombian e-invoice QR codes (DIAN) from a photo or text and purchase receipts from PDF or text; detect hidden leaks and duplicate charges                                                                                                                                   |
 | **Envelopes**                        | Envelope budgeting with an "unassigned" balance, one-click paycheck split by rules (fixed, percentage, remainder) and reallocation suggestions from your real spending                                                                                                                                                                                        |
 | **Goals and wishes**                 | A living vision board you arrange by dragging (or with the keyboard), with images, milestones and suggested contributions; the wish traffic light tells you if a purchase fits now                                                                                                                                                                            |
@@ -59,17 +63,21 @@ NB Capital gives you information to decide; it is not financial, tax or investme
 
 *A short tour recorded from the real application ([MP4](docs/assets/video/nb-capital-demo.mp4)).*
 
-| Dashboard | Transactions | Accounts |
+| Dashboard | Your future | The money river |
 |---|---|---|
-| ![Dashboard: net worth, the month and what is due](docs/assets/screenshots/dashboard.webp) | ![Transactions with filters](docs/assets/screenshots/transactions.webp) | ![Accounts and balances](docs/assets/screenshots/accounts.webp) |
+| ![Dashboard: net worth, the month and what is due](docs/assets/screenshots/dashboard.webp) | ![Your future: a three-year line with decisions on it](docs/assets/screenshots/your-future.webp) | ![The money river: what came in and where it went](docs/assets/screenshots/money-river.webp) |
 
-| Envelopes | Goals | Debts |
+| Month close | The Counter | The Notebook |
 |---|---|---|
-| ![Envelopes with what is left in each one](docs/assets/screenshots/envelopes.webp) | ![Goal board](docs/assets/screenshots/goals.webp) | ![Debts and the payoff plan](docs/assets/screenshots/debts.webp) |
+| ![Month close: the first of six steps](docs/assets/screenshots/month-close.webp) | ![The Counter: catalog and a sale in progress](docs/assets/screenshots/counter.webp) | ![The Notebook: a client, a loan and its payments](docs/assets/screenshots/notebook.webp) |
 
-| Cards | Investments | The Notebook |
+| Transactions | Envelopes | Goals |
 |---|---|---|
-| ![Credit cards: statement, due date and best day to buy](docs/assets/screenshots/credit-cards.webp) | ![Investments with cost and gains](docs/assets/screenshots/investments.webp) | ![The Notebook: a client, a loan and its payments](docs/assets/screenshots/notebook.webp) |
+| ![Transactions with filters](docs/assets/screenshots/transactions.webp) | ![Envelopes with what is left in each one](docs/assets/screenshots/envelopes.webp) | ![Goal board with illustrations that fill with color](docs/assets/screenshots/goals.webp) |
+
+| Debts | Cards | Investments |
+|---|---|---|
+| ![Debts and the payoff plan](docs/assets/screenshots/debts.webp) | ![Credit cards: statement, due date and best day to buy](docs/assets/screenshots/credit-cards.webp) | ![Investments with cost and gains](docs/assets/screenshots/investments.webp) |
 
 | Subscriptions | Shared expenses | Your year |
 |---|---|---|

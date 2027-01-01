@@ -7,10 +7,11 @@
   import { metaImagen } from '#lib/core/ipc/index.ts';
   import type { Meta } from '#lib/core/ipc/index.ts';
   import { cambios } from '#lib/core/cambios.svelte.ts';
-  import { dinero, enPorciento } from '#lib/core/dinero.ts';
+  import { dinero, enPorciento, estimado } from '#lib/core/dinero.ts';
   import { fechaCorta } from '#lib/core/capital.svelte.ts';
   import { tc } from '#lib/i18n/capital/index.ts';
   import { localeActual } from '#lib/i18n/index.ts';
+  import EscenaMeta from '#lib/ui/experiencias/EscenaMeta.svelte';
   import Icon from '#lib/ui/Icon.svelte';
   import Progreso from './Progreso.svelte';
   import Anillo from './Anillo.svelte';
@@ -25,6 +26,10 @@
   let imagen = $state<string | null>(null);
   $effect(() => {
     void cambios.version;
+    if (meta.foto) {
+      imagen = meta.foto;
+      return;
+    }
     if (!meta.tieneImagen) {
       imagen = null;
       return;
@@ -109,7 +114,11 @@
   onpointercancel={() => (arrastre = null)}
   onkeydown={teclado}
 >
-  {#if imagen}<img src={imagen} alt="" draggable="false" />{:else}<div class="sin-imagen">
+  {#if imagen}<img src={imagen} alt="" draggable="false" />{:else if meta.escena}<div
+      class="ilustrada"
+    >
+      <EscenaMeta escena={meta.escena} avance={meta.lograda ? 1 : avance} />
+    </div>{:else}<div class="sin-imagen">
       {#if meta.lograda}<Icon nombre="comprobado" tamano={40} />{:else}<Anillo
           valor={avance}
           texto={enPorciento(Math.floor(Math.min(1, avance) * 100))}
@@ -122,7 +131,7 @@
     {#if meta.lograda}
       <span class="insignia"><Icon nombre="comprobado" tamano={14} />{tc.metas.lograda}</span>
     {:else}
-      {#if imagen}<Progreso valor={avance} etiqueta={meta.titulo} {serie} />{/if}
+      {#if imagen || meta.escena}<Progreso valor={avance} etiqueta={meta.titulo} {serie} />{/if}
       <small class="cifra"
         >{dinero(meta.ahorradoMinor, meta.moneda, { compacto: true })} / {dinero(
           meta.objetivoMinor,
@@ -134,7 +143,7 @@
       {#if meta.aporteSugeridoMinor}
         <small
           >{tc.metas.aporte(
-            dinero(meta.aporteSugeridoMinor, meta.moneda),
+            dinero(estimado(meta.aporteSugeridoMinor), meta.moneda),
             tc.metas.ritmoTexto[meta.ritmo as 'weekly' | 'monthly'] ?? ''
           )}</small
         >
@@ -177,6 +186,10 @@
     inline-size: 100%;
     block-size: 7.5rem;
     object-fit: cover;
+  }
+  .ilustrada {
+    block-size: 7.5rem;
+    overflow: hidden;
   }
   .sin-imagen {
     display: grid;

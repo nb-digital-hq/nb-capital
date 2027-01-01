@@ -42,6 +42,10 @@ const RUTAS = [
   '/metas',
   '/deudas',
   '/inversiones',
+  '/futuro',
+  '/rio',
+  '/cierre',
+  '/mostrador',
   '/cuaderno',
   '/grupos',
   '/suscripciones'

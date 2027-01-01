@@ -26,6 +26,15 @@ const evaluar = (e) => i.evaluar(e);
  * Nombre del archivo, espacio, subvista y, si hace falta, un gesto previo a la captura;
  * los nombres de archivo son los que publica NB Web.
  */
+const pulsar = (textos) =>
+  `[...document.querySelectorAll('main button')].find((b)=>${JSON.stringify(textos)}.includes(b.textContent.trim()))?.click()`;
+/** Tu futuro a tres años, con sus decisiones sobre la línea. */
+const TRES_ANOS = pulsar(['3 años', '3 years', '3 anos']);
+/** El río entero, sin la cabecera. */
+const BAJAR = `document.querySelector('main').scrollTo(0, 215)`;
+/** El Mostrador con una venta a medias. */
+const VENTA = `(() => { for (const n of [0, 1, 1, 2]) document.querySelectorAll('main .articulo')[n]?.click(); setTimeout(() => ${BAJAR}, 300); })()`;
+const VACIAR = pulsar(['Vaciar', 'Clear', 'Esvaziar']);
 const RUTAS = [
   ['dashboard', '/', null],
   ['wrapped', '/wrapped', null],
@@ -39,6 +48,11 @@ const RUTAS = [
   ['debts', '/deudas', null],
   ['investments', '/inversiones', 'portafolio'],
   ['assets', '/inversiones', 'activos'],
+  ['your-future', '/futuro', null, TRES_ANOS],
+  ['money-river', '/rio', null, BAJAR],
+  ['month-close', '/cierre', null],
+  ['counter', '/mostrador', 'vender', VENTA],
+  ['counter-sales', '/mostrador', 'ventas'],
   ['notebook', '/cuaderno', null],
   ['shared-expenses', '/grupos', null],
   ['subscriptions', '/suscripciones', 'radar'],
@@ -55,7 +69,10 @@ const VIDEO = [
   ['/metas', 'tablero'],
   ['/deudas', null],
   ['/inversiones', 'portafolio'],
-  ['/suscripciones', 'mercado'],
+  ['/futuro', null, TRES_ANOS],
+  ['/rio', null],
+  ['/cierre', null],
+  ['/mostrador', 'vender', VENTA],
   ['/cuaderno', null],
   ['/perfil', 'dinero']
 ];
@@ -204,6 +221,7 @@ try {
       const png = await fotograma();
       webp(`${carpeta}/${nombre}.webp`, png);
       if (nombre === 'dashboard') webp(`${carpeta}/demo-poster.webp`, png);
+      if (gesto === VENTA) await evaluar(`(${VACIAR}, true)`);
     }
     console.log(`Capturas: ${codigo}, ${RUTAS.length} vistas`);
   }

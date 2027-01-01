@@ -11,6 +11,9 @@
   import { dinero, porcentaje } from '#lib/core/dinero.ts';
   import { tc } from '#lib/i18n/capital/index.ts';
   import { localeActual } from '#lib/i18n/index.ts';
+  import { textosExperiencias as x } from '#lib/i18n/experiencias/index.ts';
+  import Boton from '#lib/ui/Boton.svelte';
+  import HistoriaAno from '#lib/ui/experiencias/HistoriaAno.svelte';
   import EstadoCarga from '#lib/ui/EstadoCarga.svelte';
   import EstadoVacio from '#lib/ui/EstadoVacio.svelte';
   import Icon from '#lib/ui/Icon.svelte';
@@ -25,6 +28,7 @@
     const a = ano;
     void w.cargar(() => panelWrapped(a), String(a));
   });
+  let historia = $state(false);
   const anos = Array.from({ length: 6 }, (_, i) => actual - i);
 </script>
 
@@ -34,6 +38,11 @@
     <p class="subtitulo">{tc.wrapped.sub}</p>
   </div>
   <div class="ano">
+    {#if w.datos?.movimientos}
+      <Boton variante="primario" icono="reproducir" onclick={() => (historia = true)}
+        >{x.ano.ver}</Boton
+      >
+    {/if}
     <Selector
       etiqueta={tc.wrapped.ano}
       opciones={anos.map((a) => ({ valor: a, etiqueta: String(a) }))}
@@ -129,8 +138,16 @@
   {/if}
 {/if}
 
+{#if historia && w.datos}
+  <HistoriaAno datos={w.datos} oncerrar={() => (historia = false)} />
+{/if}
+
 <style>
   .ano {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--sc-espacio-3);
     min-inline-size: 8rem;
   }
   .tarjetas {

@@ -3,6 +3,7 @@
  * toda tasa en puntos básicos (`*_bp`); aquí se convierte para leer y escribir.
  */
 import { localeActual } from '#lib/i18n/index.ts';
+import { montos } from './privacidad.svelte.ts';
 import { resumen } from './resumen.svelte';
 
 const SIN_DECIMALES = new Set(['COP', 'CLP', 'PYG', 'JPY', 'KRW', 'VND', 'ISK', 'UGX']);
@@ -52,13 +53,30 @@ function formateador(moneda: string, compacto: boolean, locale: string): Intl.Nu
   return f;
 }
 
-/** `125000000` en COP → `$ 1.250.000`. */
+/** Lo que se ve en lugar de una cifra cuando los montos están ocultos. */
+export const OCULTO = '••••';
+
+/** Una cifra estimada, sin céntimos: darlos sería fingir una precisión que no tiene. */
+export const estimado = (minor: number): number => Math.round(minor / 100) * 100;
+
+/** Una cifra lejana, con cuatro cifras significativas: «alrededor de 154.600.000». */
+export function aproximado(minor: number): number {
+  let paso = 100;
+  while (Math.abs(minor) / paso >= 10_000) paso *= 10;
+  return Math.round(minor / paso) * paso;
+}
+
+/**
+ * `125000000` en COP → `$ 1.250.000`. Con los montos ocultos, `••••`, salvo con `siempre`:
+ * un recibo o el precio de un artículo son para enseñarlos.
+ */
 export function dinero(
   minor: number | null | undefined,
   moneda: string,
-  opciones: { compacto?: boolean; signo?: boolean; locale?: string } = {}
+  opciones: { compacto?: boolean; signo?: boolean; locale?: string; siempre?: boolean } = {}
 ): string {
   if (minor === null || minor === undefined || !Number.isFinite(minor)) return '—';
+  if (montos.ocultos && !opciones.siempre) return OCULTO;
   const locale = opciones.locale ?? localeCifras();
   const compacto = opciones.compacto ?? false;
   let texto = formateador(moneda, compacto, locale).format(minor / 100);
@@ -117,6 +135,7 @@ export function precioUnitario(
   calculado = false
 ): string {
   if (texto === null || texto === undefined || texto === '') return '—';
+  if (calculado && montos.ocultos) return OCULTO;
   const comoDinero = calculado && Math.abs(Number(texto)) >= 1;
   return new Intl.NumberFormat(localeCifras(), {
     style: 'currency',
@@ -130,6 +149,7 @@ export function precioUnitario(
 
 /** Unidades en texto decimal exacto (`"1000000.5"`) → `1.000.000,5`. */
 export function unidades(texto: string): string {
+  if (montos.ocultos) return OCULTO;
   return new Intl.NumberFormat(localeCifras(), {
     useGrouping: 'always',
     maximumFractionDigits: 8

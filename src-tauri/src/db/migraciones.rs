@@ -45,6 +45,11 @@ const MIGRACIONES: &[Migracion] = &[
         nombre: "esquema 3: inversiones en enteros, sin coma flotante",
         sql: include_str!("../../migrations/V3__inversiones_enteras.sql"),
     },
+    Migracion {
+        version: 4,
+        nombre: "esquema 4: lo que guardan las experiencias",
+        sql: include_str!("../../migrations/V4__experiencias.sql"),
+    },
 ];
 
 /// Versión de esquema aplicada (`PRAGMA user_version`).

@@ -1186,6 +1186,293 @@ pub async fn convertir(
 }
 
 #[tauri::command]
+pub async fn futuro_partida(
+    estado: tauri::State<'_, Estado>,
+) -> ScResult<crate::futuro::PartidaFuturo> {
+    en_db(&estado, move |db| {
+        let conn = db.conexion()?;
+        crate::futuro::partida(&conn)
+    })
+    .await
+}
+
+/// Cota: 5000 elementos, recortada aquí; muy por encima del uso personal.
+#[tauri::command]
+pub async fn futuro_decisiones(
+    estado: tauri::State<'_, Estado>,
+) -> ScResult<Vec<crate::futuro::DecisionFutura>> {
+    en_db(&estado, move |db| {
+        let mut v = {
+            let conn = db.conexion()?;
+            crate::futuro::decisiones(&conn)
+        }?;
+        v.truncate(5000);
+        Ok(v)
+    })
+    .await
+}
+
+#[tauri::command]
+pub async fn futuro_guardar_decision(
+    estado: tauri::State<'_, Estado>,
+    decision: crate::futuro::DecisionFutura,
+) -> ScResult<i64> {
+    en_db(&estado, move |db| {
+        crate::futuro::guardar_decision(db, &decision)
+    })
+    .await
+}
+
+#[tauri::command]
+pub async fn futuro_borrar_decision(estado: tauri::State<'_, Estado>, id: i64) -> ScResult<()> {
+    en_db(&estado, move |db| crate::futuro::borrar_decision(db, id)).await
+}
+
+#[tauri::command]
+pub async fn futuro_guardar_supuestos(
+    estado: tauri::State<'_, Estado>,
+    supuestos: crate::futuro::SupuestosFuturo,
+) -> ScResult<()> {
+    en_db(&estado, move |db| {
+        crate::futuro::guardar_supuestos(db, &supuestos)
+    })
+    .await
+}
+
+#[tauri::command]
+pub async fn rio(estado: tauri::State<'_, Estado>, ano: i32) -> ScResult<crate::rio::Rio> {
+    en_db(&estado, move |db| {
+        let conn = db.conexion()?;
+        crate::rio::rio(&conn, ano)
+    })
+    .await
+}
+
+/// Cota: 5000 elementos, recortada aquí; muy por encima del uso personal.
+#[tauri::command]
+pub async fn rio_rama(
+    estado: tauri::State<'_, Estado>,
+    clave: String,
+    desde: String,
+    hasta: String,
+) -> ScResult<Vec<crate::rio::LugarDeRama>> {
+    en_db(&estado, move |db| {
+        let mut v = {
+            let conn = db.conexion()?;
+            crate::rio::rama(&conn, &clave, &desde, &hasta)
+        }?;
+        v.truncate(5000);
+        Ok(v)
+    })
+    .await
+}
+
+#[tauri::command]
+pub async fn cierre_ver(
+    estado: tauri::State<'_, Estado>,
+    mes: Option<String>,
+) -> ScResult<crate::cierre::Cierre> {
+    en_db(&estado, move |db| {
+        let conn = db.conexion()?;
+        crate::cierre::cierre(&conn, mes.as_deref())
+    })
+    .await
+}
+
+#[tauri::command]
+pub async fn cierre_marcar_paso(
+    estado: tauri::State<'_, Estado>,
+    mes: String,
+    paso: String,
+    hecho: bool,
+) -> ScResult<()> {
+    en_db(&estado, move |db| {
+        crate::cierre::marcar_paso(db, &mes, &paso, hecho)
+    })
+    .await
+}
+
+#[tauri::command]
+pub async fn cierre_cerrar(
+    estado: tauri::State<'_, Estado>,
+    mes: String,
+    cerrado: bool,
+) -> ScResult<()> {
+    en_db(&estado, move |db| crate::cierre::cerrar(db, &mes, cerrado)).await
+}
+
+#[tauri::command]
+pub async fn hallazgo_marcar_revisado(
+    estado: tauri::State<'_, Estado>,
+    huella: String,
+) -> ScResult<()> {
+    en_db(&estado, move |db| {
+        crate::cierre::marcar_revisado(db, &huella)
+    })
+    .await
+}
+
+#[tauri::command]
+pub async fn mostrador_negocio(
+    estado: tauri::State<'_, Estado>,
+) -> ScResult<Option<crate::mostrador::Negocio>> {
+    en_db(&estado, move |db| {
+        let conn = db.conexion()?;
+        crate::mostrador::negocio(&conn)
+    })
+    .await
+}
+
+#[tauri::command]
+pub async fn mostrador_guardar_negocio(
+    estado: tauri::State<'_, Estado>,
+    negocio: crate::mostrador::Negocio,
+) -> ScResult<()> {
+    en_db(&estado, move |db| {
+        crate::mostrador::guardar_negocio(db, &negocio)
+    })
+    .await
+}
+
+/// Cota: 5000 elementos, recortada aquí; muy por encima del uso personal.
+#[tauri::command]
+pub async fn mostrador_articulos(
+    estado: tauri::State<'_, Estado>,
+) -> ScResult<Vec<crate::mostrador::Articulo>> {
+    en_db(&estado, move |db| {
+        let mut v = {
+            let conn = db.conexion()?;
+            crate::mostrador::articulos(&conn)
+        }?;
+        v.truncate(5000);
+        Ok(v)
+    })
+    .await
+}
+
+#[tauri::command]
+pub async fn mostrador_crear_articulo(
+    estado: tauri::State<'_, Estado>,
+    articulo: crate::mostrador::NuevoArticulo,
+) -> ScResult<i64> {
+    en_db(&estado, move |db| {
+        crate::mostrador::crear_articulo(db, &articulo)
+    })
+    .await
+}
+
+#[tauri::command]
+pub async fn mostrador_editar_articulo(
+    estado: tauri::State<'_, Estado>,
+    id: i64,
+    articulo: crate::mostrador::NuevoArticulo,
+) -> ScResult<()> {
+    en_db(&estado, move |db| {
+        crate::mostrador::editar_articulo(db, id, &articulo)
+    })
+    .await
+}
+
+#[tauri::command]
+pub async fn mostrador_archivar_articulo(
+    estado: tauri::State<'_, Estado>,
+    id: i64,
+    archivar: bool,
+) -> ScResult<()> {
+    en_db(&estado, move |db| {
+        crate::mostrador::archivar_articulo(db, id, archivar)
+    })
+    .await
+}
+
+#[tauri::command]
+pub async fn mostrador_registrar_entrada(
+    estado: tauri::State<'_, Estado>,
+    articulo: i64,
+    cantidad: i64,
+    costo: Option<i64>,
+    nota: Option<String>,
+) -> ScResult<()> {
+    en_db(&estado, move |db| {
+        crate::mostrador::registrar_entrada(db, articulo, cantidad, costo, nota)
+    })
+    .await
+}
+
+#[tauri::command]
+pub async fn mostrador_registrar_venta(
+    estado: tauri::State<'_, Estado>,
+    venta: crate::mostrador::NuevaVenta,
+) -> ScResult<i64> {
+    en_db(&estado, move |db| {
+        crate::mostrador::registrar_venta(db, &venta)
+    })
+    .await
+}
+
+#[tauri::command]
+pub async fn mostrador_marcar_anulada(estado: tauri::State<'_, Estado>, id: i64) -> ScResult<()> {
+    en_db(&estado, move |db| crate::mostrador::marcar_anulada(db, id)).await
+}
+
+/// Cota: 5000 elementos, recortada aquí; muy por encima del uso personal.
+#[tauri::command]
+pub async fn mostrador_ventas(
+    estado: tauri::State<'_, Estado>,
+    desde: String,
+    hasta: String,
+) -> ScResult<Vec<crate::mostrador::Venta>> {
+    en_db(&estado, move |db| {
+        let mut v = {
+            let conn = db.conexion()?;
+            crate::mostrador::ventas(&conn, &desde, &hasta)
+        }?;
+        v.truncate(5000);
+        Ok(v)
+    })
+    .await
+}
+
+#[tauri::command]
+pub async fn mostrador_resumen(
+    estado: tauri::State<'_, Estado>,
+    desde: String,
+    hasta: String,
+) -> ScResult<crate::mostrador::ResumenDeVentas> {
+    en_db(&estado, move |db| {
+        let conn = db.conexion()?;
+        crate::mostrador::resumen(&conn, &desde, &hasta)
+    })
+    .await
+}
+
+#[tauri::command]
+pub async fn mostrador_caja(
+    estado: tauri::State<'_, Estado>,
+    dia: String,
+) -> ScResult<crate::mostrador::Caja> {
+    en_db(&estado, move |db| {
+        let conn = db.conexion()?;
+        crate::mostrador::caja(&conn, &dia)
+    })
+    .await
+}
+
+#[tauri::command]
+pub async fn mostrador_cerrar_caja(
+    estado: tauri::State<'_, Estado>,
+    dia: String,
+    base: i64,
+    contado: i64,
+    nota: Option<String>,
+) -> ScResult<()> {
+    en_db(&estado, move |db| {
+        crate::mostrador::cerrar_caja(db, &dia, base, contado, nota)
+    })
+    .await
+}
+
+#[tauri::command]
 pub async fn panel(estado: tauri::State<'_, Estado>) -> ScResult<crate::panel::Panel> {
     en_db(&estado, move |db| {
         let conn = db.conexion()?;

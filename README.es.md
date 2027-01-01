@@ -25,22 +25,26 @@ servicio concreto. Forma parte de la suite NB Digital.
 
 ## Funciones
 
-| Área | Qué tienes |
-|---|---|
-| **Panel** | Patrimonio neto en varias monedas, flujo del mes, en qué se va el dinero, lo que vence en dos semanas, tu colchón de emergencia en meses e inflación personal por categoría |
-| **Extractos forenses** | Importación local de extractos CSV, OFX y PDF con vista previa y sin duplicados; lectura del QR de la factura electrónica DIAN desde foto o texto y de tickets de compra en PDF o texto; detección de fugas invisibles y cobros duplicados |
-| **Bolsillos** | Presupuesto por sobres con saldo «por asignar», reparto de nómina en un clic con reglas (fijo, porcentaje, lo que sobre) y sugerencias de reasignación según tu gasto real |
-| **Metas y deseos** | Tablero de metas vivo que ordenas arrastrando (o con el teclado), con imágenes, hitos y aporte sugerido; el semáforo de deseos te dice si una compra cabe ahora |
-| **Deudas** | Descompresor que compara bola de nieve y avalancha, orden y fecha de salida, e impacto de un abono extra mensual |
-| **Tarjetas, créditos y CDT** | Pronósticos de la tarjeta (corte, pago, mejor día para comprar, cuota de manejo), simulador de cuotas frente a contado, costo real de los adelantos en efectivo, CDT con rendimiento neto tras retención y aviso de vencimiento |
-| **Inversiones y activos** | Acciones, ETF y cripto con costo promedio y ganancias realizadas y no realizadas; precios manuales o cotizaciones públicas con permiso (nunca credenciales del bróker); inmuebles y arriendos con rentabilidad neta |
-| **El Cuaderno** | Préstamos y ventas a cuotas para el pequeño negocio: clientes, calendario, cuotas vencidas, abonos y recibos en PDF, imagen o texto |
-| **Gastos compartidos** | Viajes, salidas y convivencia: reparto igual o exacto, saldos y el mínimo de transferencias para quedar a paz y salvo |
-| **Suscripciones y mercado** | Radar de suscripciones con aviso de fin de prueba gratis y detección desde tus movimientos; comparador del supermercado por precio unitario con historial y, si lo activas, sus precios para la lista de la compra de NB SelfCare |
-| **Laboratorio financiero** | Tabla de amortización, interés compuesto, abono a capital (menos plazo o menos cuota), calculadora de CDT y conversor de monedas |
-| **Tu año** | Un «Wrapped» permanente: ingresos, gastos, tasa de ahorro, categorías y comercios principales, mejores y peores meses, metas logradas y deudas liquidadas |
-| **Interfaz** | Español, inglés y portugués al instante; los 100 temas de la suite, tres estilos de interfaz, cinco tipografías y escala de la interfaz |
-| **Suite NB Digital** | Con NB Hub: instalación y actualizaciones administradas, el widget «Saldos» del tablero (opcional), búsqueda Spotlight, vencimientos en la Agenda de Vida y copias cifradas `.nbbackup` con la Llave Soberana. Puentes opcionales, apagados de fábrica, con NB SelfCare (metas de ahorro y precios del mercado) y NB Books (compras de libros). NB Capital funciona completa sin NB Hub |
+| Área                         | Qué tienes                                                                                                                                                                                                                                                                                                                                                                              |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Panel**                    | Patrimonio neto en varias monedas, flujo del mes, en qué se va el dinero, lo que vence en dos semanas, tu colchón de emergencia en meses e inflación personal por categoría                                                                                                                                                                                                             |
+| **Tu futuro**                | Una línea que lleva tu dinero real hacia adelante: suelta encima una casa, un carro, un trabajo nuevo o un hijo, cámbialos de fecha y compara dos planes; «de cerca» muestra el día más justo de los próximos sesenta                                                                                                                                                                   |
+| **El río del dinero**        | Todo lo que entró y a dónde se fue, como un río cuyo ancho es el monto, mes a mes o rama por rama                                                                                                                                                                                                                                                                                       |
+| **El cierre del mes**        | Seis pasos cortos para dejar el mes en orden: sin categoría, cobros repetidos, suscripciones que subieron, bolsillos y lo que viene. Sin rachas ni notas                                                                                                                                                                                                                                |
+| **El Mostrador**             | Para quien vende: catálogo con fotos, ventas en dos toques, cambio, existencias, márgenes, fiado con El Cuaderno, la caja del día y recibos con tu logo. No es facturación electrónica                                                                                                                                                                                                  |
+| **Extractos forenses**       | Importación local de extractos CSV, OFX y PDF con vista previa y sin duplicados; lectura del QR de la factura electrónica DIAN desde foto o texto y de tickets de compra en PDF o texto; detección de fugas invisibles y cobros duplicados                                                                                                                                              |
+| **Bolsillos**                | Presupuesto por sobres con saldo «por asignar», reparto de nómina en un clic con reglas (fijo, porcentaje, lo que sobre) y sugerencias de reasignación según tu gasto real                                                                                                                                                                                                              |
+| **Metas y deseos**           | Tablero de metas vivo que ordenas arrastrando (o con el teclado), con imágenes, hitos y aporte sugerido; el semáforo de deseos te dice si una compra cabe ahora                                                                                                                                                                                                                         |
+| **Deudas**                   | Descompresor que compara bola de nieve y avalancha, orden y fecha de salida, e impacto de un abono extra mensual                                                                                                                                                                                                                                                                        |
+| **Tarjetas, créditos y CDT** | Pronósticos de la tarjeta (corte, pago, mejor día para comprar, cuota de manejo), simulador de cuotas frente a contado, costo real de los adelantos en efectivo, CDT con rendimiento neto tras retención y aviso de vencimiento                                                                                                                                                         |
+| **Inversiones y activos**    | Acciones, ETF y cripto con costo promedio y ganancias realizadas y no realizadas; precios manuales o cotizaciones públicas con permiso (nunca credenciales del bróker); inmuebles y arriendos con rentabilidad neta                                                                                                                                                                     |
+| **El Cuaderno**              | Préstamos y ventas a cuotas para el pequeño negocio: clientes, calendario, cuotas vencidas, abonos y recibos en PDF, imagen o texto                                                                                                                                                                                                                                                     |
+| **Gastos compartidos**       | Viajes, salidas y convivencia: reparto igual o exacto, saldos y el mínimo de transferencias para quedar a paz y salvo                                                                                                                                                                                                                                                                   |
+| **Suscripciones y mercado**  | Radar de suscripciones con aviso de fin de prueba gratis y detección desde tus movimientos; comparador del supermercado por precio unitario con historial y, si lo activas, sus precios para la lista de la compra de NB SelfCare                                                                                                                                                       |
+| **Laboratorio financiero**   | Tabla de amortización, interés compuesto, abono a capital (menos plazo o menos cuota), calculadora de CDT y conversor de monedas                                                                                                                                                                                                                                                        |
+| **Tu año**                   | Un «Wrapped» permanente: ingresos, gastos, tasa de ahorro, categorías y comercios principales, mejores y peores meses, metas logradas y deudas liquidadas                                                                                                                                                                                                                               |
+| **Interfaz**                 | Español, inglés y portugués al instante; los 100 temas de la suite, tres estilos de interfaz, cinco tipografías y escala de la interfaz                                                                                                                                                                                                                                                 |
+| **Suite NB Digital**         | Con NB Hub: instalación y actualizaciones administradas, el widget «Saldos» del tablero (opcional), búsqueda Spotlight, vencimientos en la Agenda de Vida y copias cifradas `.nbbackup` con la Llave Soberana. Puentes opcionales, apagados de fábrica, con NB SelfCare (metas de ahorro y precios del mercado) y NB Books (compras de libros). NB Capital funciona completa sin NB Hub |
 
 NB Capital te da información para decidir; no es asesoría financiera, tributaria ni de inversión.
 
@@ -50,17 +54,21 @@ NB Capital te da información para decidir; no es asesoría financiera, tributar
 
 *Un recorrido corto grabado de la aplicación real ([MP4](docs/assets/video/nb-capital-demo-es.mp4)).*
 
-| Panel | Movimientos | Cuentas |
+| Panel | Tu futuro | El río del dinero |
 |---|---|---|
-| ![Panel: patrimonio, el mes y lo que vence](docs/assets/screenshots/es/dashboard.webp) | ![Movimientos con filtros](docs/assets/screenshots/es/transactions.webp) | ![Cuentas y saldos](docs/assets/screenshots/es/accounts.webp) |
+| ![Panel: patrimonio, el mes y lo que vence](docs/assets/screenshots/es/dashboard.webp) | ![Tu futuro: una línea a tres años con decisiones](docs/assets/screenshots/es/your-future.webp) | ![El río del dinero: lo que entró y a dónde se fue](docs/assets/screenshots/es/money-river.webp) |
 
-| Bolsillos | Metas | Deudas |
+| El cierre del mes | El Mostrador | El Cuaderno |
 |---|---|---|
-| ![Bolsillos con lo que queda en cada uno](docs/assets/screenshots/es/envelopes.webp) | ![Tablero de metas](docs/assets/screenshots/es/goals.webp) | ![Deudas y el plan de pago](docs/assets/screenshots/es/debts.webp) |
+| ![El cierre del mes: el primero de seis pasos](docs/assets/screenshots/es/month-close.webp) | ![El Mostrador: catálogo y una venta en curso](docs/assets/screenshots/es/counter.webp) | ![El Cuaderno: un cliente, un préstamo y sus abonos](docs/assets/screenshots/es/notebook.webp) |
 
-| Tarjetas | Inversiones | El Cuaderno |
+| Movimientos | Bolsillos | Metas |
 |---|---|---|
-| ![Tarjetas: corte, pago y mejor día para comprar](docs/assets/screenshots/es/credit-cards.webp) | ![Inversiones con costo y ganancias](docs/assets/screenshots/es/investments.webp) | ![El Cuaderno: un cliente, un préstamo y sus abonos](docs/assets/screenshots/es/notebook.webp) |
+| ![Movimientos con filtros](docs/assets/screenshots/es/transactions.webp) | ![Bolsillos con lo que queda en cada uno](docs/assets/screenshots/es/envelopes.webp) | ![Tablero de metas con ilustraciones que se colorean](docs/assets/screenshots/es/goals.webp) |
+
+| Deudas | Tarjetas | Inversiones |
+|---|---|---|
+| ![Deudas y el plan de pago](docs/assets/screenshots/es/debts.webp) | ![Tarjetas: corte, pago y mejor día para comprar](docs/assets/screenshots/es/credit-cards.webp) | ![Inversiones con costo y ganancias](docs/assets/screenshots/es/investments.webp) |
 
 | Suscripciones | Gastos compartidos | Tu año |
 |---|---|---|
@@ -96,14 +104,14 @@ Para compilarlo: [puesta en marcha](docs/developer/setup.md).
 
 ## Documentación
 
-| Si quieres... | Lee |
-|---|---|
-| Usar la aplicación | [Guía de uso](docs/user/README.md) |
-| Entender cómo está hecha | [Arquitectura](docs/architecture/README.md) |
-| Saber por qué está hecha así | [ADR](docs/adr/README.md) |
-| Evaluarla para una institución | [Instituciones](docs/institution/README.md) |
-| Contribuir | [CONTRIBUTING.md](CONTRIBUTING.md) y la [guía de desarrollo](docs/developer/README.md) |
-| Trabajar en ella con un agente de IA | [AGENTS.md](AGENTS.md) |
+| Si quieres...                        | Lee                                                                                    |
+| ------------------------------------ | -------------------------------------------------------------------------------------- |
+| Usar la aplicación                   | [Guía de uso](docs/user/README.md)                                                     |
+| Entender cómo está hecha             | [Arquitectura](docs/architecture/README.md)                                            |
+| Saber por qué está hecha así         | [ADR](docs/adr/README.md)                                                              |
+| Evaluarla para una institución       | [Instituciones](docs/institution/README.md)                                            |
+| Contribuir                           | [CONTRIBUTING.md](CONTRIBUTING.md) y la [guía de desarrollo](docs/developer/README.md) |
+| Trabajar en ella con un agente de IA | [AGENTS.md](AGENTS.md)                                                                 |
 
 ## Licencia
 

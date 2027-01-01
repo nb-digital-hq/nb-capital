@@ -315,6 +315,19 @@ mod tests {
     }
 
     #[test]
+    fn el_porcentaje_sigue_la_coma_del_pais_y_el_signo_del_idioma() {
+        use crate::idioma::{fijar, Idioma};
+        fijar(Idioma::Es);
+        assert_eq!(super::porcentaje(1_850), "18,5\u{a0}%");
+        assert_eq!(super::porcentaje(500), "5\u{a0}%");
+        assert_eq!(super::porcentaje(1_205), "12,05\u{a0}%");
+        fijar(Idioma::En);
+        assert_eq!(super::porcentaje(1_850), "18.5%");
+        fijar(Idioma::Pt);
+        assert_eq!(super::porcentaje(-1_850), "-18,5%");
+    }
+
+    #[test]
     fn formatea_con_miles_y_sin_decimales_en_cop() {
         crate::idioma::fijar(crate::idioma::Idioma::Es);
         assert_eq!(super::formatear(123_456_700, "COP"), "$ 1.234.567");
@@ -338,18 +351,5 @@ mod tests {
         super::fijar_pais("MX");
         assert_eq!(super::formatear(-125_050, "MXN"), "-$ 1,250.50");
         super::fijar_pais("");
-    }
-
-    #[test]
-    fn el_porcentaje_sigue_la_coma_del_pais_y_el_signo_del_idioma() {
-        use crate::idioma::{fijar, Idioma};
-        fijar(Idioma::Es);
-        assert_eq!(super::porcentaje(1_850), "18,5\u{a0}%");
-        assert_eq!(super::porcentaje(500), "5\u{a0}%");
-        assert_eq!(super::porcentaje(1_205), "12,05\u{a0}%");
-        fijar(Idioma::En);
-        assert_eq!(super::porcentaje(1_850), "18.5%");
-        fijar(Idioma::Pt);
-        assert_eq!(super::porcentaje(-1_850), "-18,5%");
     }
 }

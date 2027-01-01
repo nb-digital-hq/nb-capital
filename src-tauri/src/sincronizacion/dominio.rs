@@ -28,6 +28,8 @@ pub struct Columna {
     pub nombre: String,
     pub tipo: Tipo,
     pub nulo: bool,
+    /// Nivel del contrato en el que apareció.
+    pub desde: u32,
 }
 
 #[derive(Debug, Deserialize)]
@@ -43,6 +45,7 @@ pub struct Tabla {
     pub clave: String,
     pub unico: bool,
     pub publicar_si: Option<String>,
+    pub desde: u32,
     pub columnas: Vec<Columna>,
     pub referencias: BTreeMap<String, String>,
     pub natural: Vec<Natural>,
@@ -51,6 +54,7 @@ pub struct Tabla {
 #[derive(Debug, Deserialize)]
 struct Especificacion {
     version: u32,
+    contrato: u32,
     tablas: Vec<Tabla>,
 }
 
@@ -59,6 +63,7 @@ static DOMINIO: LazyLock<Especificacion> = LazyLock::new(|| {
         serde_json::from_str(include_str!("../../sincronizacion/adaptadores-v1.json"))
             .expect("especificación de sincronización embebida");
     assert_eq!(e.version, 1);
+    assert_eq!(e.contrato, super::contrato::CONTRATO);
     e
 });
 
@@ -196,6 +201,44 @@ pub fn leer(tx: &Transaction<'_>, t: &Tabla, clave: &str) -> ScResult<Option<Map
         datos.insert(c.nombre.clone(), valor);
     }
     Ok(Some(datos))
+}
+
+/// Los datos de un par de un nivel anterior no traen las columnas nuevas: se conserva lo que
+/// hay aquí (o nada, si la fila es nueva) en lugar de rechazarlo o de borrarlo.
+fn completar(
+    tx: &Transaction<'_>,
+    t: &Tabla,
+    local: Option<&Local>,
+    datos: &Map<String, Value>,
+) -> ScResult<Map<String, Value>> {
+    let mut completos = datos.clone();
+    let faltan: Vec<&Columna> = t
+        .columnas
+        .iter()
+        .filter(|c| c.desde > t.desde && !datos.contains_key(&c.nombre))
+        .collect();
+    if faltan.is_empty() {
+        return Ok(completos);
+    }
+    let aqui = match local.filter(|l| !l.eliminado) {
+        Some(l) => leer(tx, t, &l.clave)?,
+        None => None,
+    };
+    for c in faltan {
+        let valor = aqui
+            .as_ref()
+            .and_then(|a| a.get(&c.nombre).cloned())
+            .unwrap_or(Value::Null);
+        completos.insert(c.nombre.clone(), valor);
+    }
+    Ok(completos)
+}
+
+/// Quita lo que un par de ese nivel del contrato no conoce.
+pub fn recortar(t: &Tabla, contrato: u32, datos: &mut Map<String, Value>) {
+    for c in t.columnas.iter().filter(|c| c.desde > contrato) {
+        datos.remove(&c.nombre);
+    }
 }
 
 /// Valida los datos del par contra el contrato y los traduce a valores SQL locales.
@@ -421,6 +464,7 @@ pub fn escribir(
             }
             Operacion::Guardar => {
                 let datos = cambio.datos.as_ref().ok_or(ScError::InvalidInput)?;
+                let datos = &completar(tx, t, local.as_ref(), datos)?;
                 let valores = traducir(tx, t, datos)?;
                 match local.as_ref() {
                     Some(l) if !l.eliminado => {
@@ -522,6 +566,7 @@ impl PropietarioDeRegistro for Propietario<'_> {
         let mut local = local_de(tx, t, registro)?;
         if cambio.operacion == Operacion::Guardar {
             let datos = cambio.datos.as_ref().ok_or(ScError::InvalidInput)?;
+            let datos = &completar(tx, t, local.as_ref(), datos)?;
             let valores = traducir(tx, t, datos)?;
             if local.is_none() {
                 if let Some(clave) = equivalente(tx, t, &valores)? {

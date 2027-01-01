@@ -10,6 +10,7 @@
   import { page } from '$app/state';
   import { buscar, busquedaGlobal, escribirBusqueda } from '#lib/core/busqueda.svelte.ts';
   import { textos } from '#lib/i18n/index.ts';
+  import { montos } from '#lib/core/privacidad.svelte.ts';
   import Icon from './Icon.svelte';
   import { cajones } from '#lib/core/cajones.svelte.ts';
 
@@ -61,6 +62,16 @@
   </search>
 
   <div class="acciones">
+    <Boton
+      type="button"
+      class="boton-montos"
+      aria-label={textos.ui.ocultarMontos}
+      title={montos.ocultos ? textos.ui.mostrarMontos : textos.ui.ocultarMontos}
+      aria-pressed={montos.ocultos}
+      onclick={() => montos.alternar()}
+    >
+      <Icon nombre={montos.ocultos ? 'ojoCerrado' : 'ojo'} tamano={20} />
+    </Boton>
     <Boton
       type="button"
       class="boton-dispositivos"
@@ -203,6 +214,30 @@
     display: flex;
     align-items: center;
     gap: var(--ns-espacio-2);
+  }
+
+  .superior :global(.boton-montos) {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid var(--m3c-outline-variant);
+    border-radius: var(--nb-radio-control);
+    background: var(--m3c-surface-container);
+    color: var(--m3c-on-surface);
+    cursor: pointer;
+  }
+
+  .superior :global(.boton-montos):hover {
+    background: var(--m3c-surface-container-high);
+  }
+
+  .superior :global(.boton-montos[aria-pressed='true']) {
+    background: var(--m3c-secondary-container);
+    color: var(--m3c-on-secondary-container);
+    border-color: var(--m3c-primary);
   }
 
   .superior :global(.boton-dispositivos) {

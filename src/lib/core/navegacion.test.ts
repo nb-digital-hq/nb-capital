@@ -9,8 +9,14 @@ import {
 } from './navegacion';
 
 describe('navegación de Capital', () => {
-  it('agrupa los espacios en cuatro secciones, sin repetir, con Perfil y Ajustes al pie', () => {
-    expect(SECCIONES.map((s) => s.id)).toEqual(['dinero', 'planea', 'negocio', 'herramientas']);
+  it('agrupa los espacios en cinco secciones, sin repetir, con Perfil y Ajustes al pie', () => {
+    expect(SECCIONES.map((s) => s.id)).toEqual([
+      'dinero',
+      'planea',
+      'experiencias',
+      'negocio',
+      'herramientas'
+    ]);
     expect(SECCIONES.flatMap((s) => s.destinos).map((d) => d.id)).toEqual([
       'panel',
       'movimientos',
@@ -19,6 +25,10 @@ describe('navegación de Capital', () => {
       'metas',
       'deudas',
       'inversiones',
+      'futuro',
+      'rio',
+      'cierre',
+      'mostrador',
       'cuaderno',
       'grupos',
       'suscripciones',

@@ -19,7 +19,7 @@
     metaMover,
     metasListar
   } from '#lib/core/ipc/capital.ts';
-  import { metaImagenPoner } from '#lib/core/ipc/index.ts';
+  import { metaImagen, metaImagenQuitar } from '#lib/core/ipc/index.ts';
   import type { Deseo, Meta, NuevaMeta, NuevoDeseo } from '#lib/core/ipc/index.ts';
   import { cambios } from '#lib/core/cambios.svelte.ts';
   import { Acciones, Recurso } from '#lib/core/recurso.svelte.ts';
@@ -43,6 +43,10 @@
   import Secciones from '#lib/ui/Secciones.svelte';
   import CampoDinero from '#lib/ui/capital/CampoDinero.svelte';
   import Selector from '#lib/ui/capital/Selector.svelte';
+  import CampoImagen from '#lib/ui/experiencias/CampoImagen.svelte';
+  import SelectorEscena from '#lib/ui/experiencias/SelectorEscena.svelte';
+  import { imagenPequena } from '#lib/core/imagen-pequena.ts';
+  import { textosExperiencias as x } from '#lib/i18n/experiencias/index.ts';
   import TarjetaMeta from '#lib/ui/capital/TarjetaMeta.svelte';
 
   const vista = subvista('metas', 'tablero');
@@ -83,7 +87,9 @@
       moneda: monedaBase(),
       fechaLimite: null,
       bolsillo: null,
-      ritmo: 'monthly'
+      ritmo: 'monthly',
+      foto: null,
+      escena: null
     };
   }
   function abrirMeta(m: Meta | null) {
@@ -96,11 +102,21 @@
           moneda: m.moneda,
           fechaLimite: m.fechaLimite,
           bolsillo: m.bolsillo,
-          ritmo: m.ritmo
+          ritmo: m.ritmo,
+          foto: m.foto,
+          escena: m.escena
         }
       : nuevaMeta();
     objetivo = meta.objetivoMinor || null;
     cajon = 'meta';
+    // Una imagen de antes solo vivía en este equipo: al editar pasa a la meta y se sincroniza.
+    if (m?.tieneImagen && !m.foto)
+      void metaImagen(m.id)
+        .then(async (vieja) => vieja && imagenPequena(await (await fetch(vieja)).blob(), 480))
+        .then((nueva) => {
+          if (nueva && abierta?.id === m.id && !meta.foto) meta.foto = nueva;
+        })
+        .catch(() => {});
   }
   let hitoTitulo = $state('');
   let hitoMonto = $state<number | null>(null);
@@ -259,8 +275,10 @@
           objetivoMinor: objetivo
         };
         void acciones.hacer(async () => {
-          if (abierta) await metaEditar(abierta.id, datos);
-          else await metaCrear(datos);
+          if (abierta) {
+            await metaEditar(abierta.id, datos);
+            if (abierta.tieneImagen) await metaImagenQuitar(abierta.id);
+          } else await metaCrear(datos);
           cajon = null;
         });
       }}
@@ -306,6 +324,8 @@
           bind:valor={meta.bolsillo}
         />
       </div>
+      <CampoImagen etiqueta={x.metas.foto} bind:valor={meta.foto} icono="metas" lado={480} />
+      {#if !meta.foto}<SelectorEscena bind:valor={meta.escena} />{/if}
       <div class="acciones fin">
         <Boton type="submit" variante="primario" ocupado={acciones.ocupado}
           >{tc.comun.guardar}</Boton
@@ -315,12 +335,6 @@
     {#if abierta}
       {@const m = abierta}
       <div class="acciones">
-        <Boton
-          icono="foto"
-          onclick={() =>
-            void acciones.hacer(() => metaImagenPoner(tc.metas.dialogoImagen, m.id), false)}
-          >{tc.metas.imagen}</Boton
-        >
         <Boton
           icono="comprobado"
           onclick={() =>

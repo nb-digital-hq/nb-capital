@@ -3,6 +3,32 @@
 All notable changes to NB Capital are documented in this file. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-31
+
+### Added
+
+- **Your future:** a line that shows where your money goes if everything stays the same, starting from what you really
+  have, earn and spend. Turn decisions on and off (a home, a car, a new job, a baby, a break, an extra payment), drag
+  them to another date and compare two plans. "Up close" shows the next sixty days and the day with the least money.
+- **The money river:** what comes in flows across the screen and splits; the width is the amount. Play the year month by
+  month or step into a branch to see where it went.
+- **Month close:** six short steps, each one solved right there, to leave the month in order. It blocks nothing and has
+  no streaks or scores.
+- **The Counter**, for people who sell: catalog, sales in two taps with change worked out, credit through The Notebook,
+  stock, what each item earns, the daily till and receipts with your name and logo. It is not electronic invoicing.
+- Your year in money as a story you can share as an image, with amounts off until you turn them on.
+- Hide every amount in the app with one tap.
+- Goals with your own photo or one of eight illustrations that fill with color as you save; both reach the phone.
+
+### Changed
+
+- Sync tells phones on 1.0.0 only what they understand, and never drops what they do not know.
+
+### Fixed
+
+- Receipts write the interest rate with the decimal mark of your country, and percentages follow the custom of each
+  language.
+
 ## [1.0.0] - 2026-12-31
 
 First release of NB Capital.

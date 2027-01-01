@@ -21,3 +21,9 @@ El **Panel** reúne:
 **Tu año** está disponible todo el año: ingresos, gastos, porcentaje ahorrado, categorías y comercios principales,
 el mes más caro y el más ahorrador, el día de la semana en que más gastas, metas logradas, deudas liquidadas,
 intereses pagados y lo que cuestan tus suscripciones al año. Se puede ver cualquiera de los últimos seis años.
+
+**Ver como historia** lo cuenta en láminas que avanzan solas y se copian como imagen para compartirlas. Los montos
+empiezan apagados: solo aparecen si se encienden.
+
+El botón del **ojo**, en la barra superior, oculta los montos de toda la aplicación hasta que se vuelva a tocar. Es de
+este equipo y no afecta a los recibos ni a los precios de El Mostrador.

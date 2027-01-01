@@ -157,6 +157,7 @@ try {
     ['/metas', ['deseos', 'tablero']],
     ['/inversiones', ['activos', 'portafolio']],
     ['/suscripciones', ['mercado', 'radar']],
+    ['/mostrador', ['articulos', 'ventas', 'caja', 'vender']],
     ['/laboratorio', ['divisas', 'amortizacion']],
     ['/perfil', ['categorias', 'dinero']]
   ]) {
@@ -183,6 +184,22 @@ try {
     `location.pathname==='/wrapped' && document.querySelector('nav a[href="/"]').getAttribute('aria-current')==='page'`
   );
   console.log('Correcto: Tu año mantiene el Panel activo en la barra lateral');
+
+  // Su historia se abre centrada, a su medida y con el foco en un mando que se ve.
+  await i.evaluar(
+    `[...document.querySelectorAll('main button')].find((b)=>/historia|story|história/i.test(b.textContent)).click()`
+  );
+  await hasta(`!!document.querySelector('dialog[open] canvas')`);
+  await hasta(`(() => {
+    const d = document.querySelector('dialog[open]');
+    const c = d.getBoundingClientRect();
+    return c.width < d.querySelector('canvas').getBoundingClientRect().width + 340
+      && Math.abs(c.left - (innerWidth - c.right)) < 4
+      && !!document.activeElement.closest('.mandos');
+  })()`);
+  await i.evaluar(`[...document.querySelectorAll('dialog[open] .mandos button')].at(-1).click()`);
+  await hasta(`!document.querySelector('dialog[open]')`);
+  console.log('Correcto: la historia del año se abre centrada y con el foco en sus mandos');
 
   // Ctrl + K abre Nuevo movimiento y Escape lo cierra sin guardar.
   await navegar('/cuentas');

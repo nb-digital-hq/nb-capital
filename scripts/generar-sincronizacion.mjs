@@ -6,6 +6,8 @@
  *   cada tabla, según el esquema vigente (el 1 más los `ALTER TABLE` de las migraciones 3 en adelante).
  * - `src-tauri/migrations/V2__sincronizacion.sql`: identidades, revisiones, diario y disparadores,
  *   siempre contra el esquema 1, porque una migración publicada no cambia nunca.
+ * - El final de cada migración posterior que lleve la marca: los disparadores de las tablas que
+ *   crea o cambia.
  *
  * Si una migración posterior cambia las columnas compartidas de una tabla, debe rehacer su
  * disparador `_au` tal como lo genera este script; `--comprobar` lo verifica.
@@ -29,7 +31,11 @@ const posteriores = readdirSync(resolve(ROOT, 'src-tauri/migrations'))
   .map((f) => ({ f, n: Number(/^V(\d+)__/.exec(f)?.[1]) }))
   .filter((m) => m.n > 2)
   .sort((a, b) => a.n - b.n)
-  .map((m) => leer(`src-tauri/migrations/${m.f}`));
+  .map((m) => ({ ruta: `src-tauri/migrations/${m.f}`, sql: leer(`src-tauri/migrations/${m.f}`) }));
+
+/** Lo que hay después de esta marca en una migración lo escribe este script. */
+const MARCA = '-- == Sincronización: lo que sigue lo escribe scripts/generar-sincronizacion.mjs ==\n';
+const crea = (texto, tabla) => texto.split('\n').find((l) => l.startsWith(`CREATE TABLE "${tabla}" (`));
 
 /** Tipo de sincronización de una definición de columna SQL. */
 function tipoDe(tabla, nombre, resto) {
@@ -51,7 +57,7 @@ function tipoDe(tabla, nombre, resto) {
 /** Columnas de la tabla en el esquema vigente: las del 1 con los ALTER TABLE posteriores. */
 function columnasVigentes(tabla) {
   const v = columnas(tabla);
-  for (const sql of posteriores) {
+  for (const { sql } of posteriores) {
     for (const [, t, accion, nombre, resto] of sql.matchAll(
       /^ALTER TABLE "([a-z_]+)" (ADD|DROP) COLUMN "([a-z0-9_]+)"([^;]*);/gm
     )) {
@@ -66,9 +72,11 @@ function columnasVigentes(tabla) {
   return v;
 }
 
-/** Columnas de cada CREATE TABLE del esquema 1, en orden. */
+/** Columnas del CREATE TABLE de una tabla, del esquema 1 o de la migración que la creó. */
 function columnas(tabla) {
-  const linea = esquema.split('\n').find((l) => l.startsWith(`CREATE TABLE "${tabla}" (`));
+  const linea = [esquema, ...posteriores.map((m) => m.sql)]
+    .map((texto) => crea(texto, tabla))
+    .find(Boolean);
   if (!linea) throw new Error(`tabla desconocida: ${tabla}`);
   const cuerpo = linea.slice(linea.indexOf('(') + 1, linea.lastIndexOf(')'));
   const partes = [];
@@ -93,7 +101,7 @@ function columnas(tabla) {
     });
 }
 
-const resolver = (columnasDe) => dominio.tablas.map((t) => {
+const resolver = (columnasDe, tablas = dominio.tablas) => tablas.map((t) => {
   const todas = columnasDe(t.tabla);
   const locales = new Set(t.locales ?? []);
   for (const l of locales) {
@@ -132,7 +140,8 @@ const resolver = (columnasDe) => dominio.tablas.map((t) => {
 });
 // El contrato en vivo sigue el esquema vigente; la migración 2, el esquema 1.
 const resueltas = resolver(columnasVigentes);
-const delEsquema1 = resolver(columnas);
+const inicial = (t) => Boolean(crea(esquema, t.tabla));
+const delEsquema1 = resolver(columnas, dominio.tablas.filter(inicial));
 
 const entidades = new Set();
 for (const t of resueltas) {
@@ -140,7 +149,28 @@ for (const t of resueltas) {
   entidades.add(t.entidad);
 }
 
-const adaptadores = `${JSON.stringify({ version: 1, tablas: resueltas }, null, 2)}\n`;
+/**
+ * Desde qué nivel del contrato existe cada tabla y columna. El 1 es el de la 1.0.0 (hasta la
+ * migración 3) y cada migración posterior sube uno. A un teléfono anterior no se le manda lo
+ * que no conoce.
+ */
+const nivelDe = (tabla, columna) => {
+  const m = posteriores.findIndex(({ sql }) =>
+    columna
+      ? sql.includes(`ALTER TABLE "${tabla}" ADD COLUMN "${columna}"`)
+      : Boolean(crea(sql, tabla))
+  );
+  return Math.max(1, m + 1);
+};
+const conNivel = resueltas.map((t) => {
+  const desde = nivelDe(t.tabla);
+  return {
+    ...t,
+    desde,
+    columnas: t.columnas.map((c) => ({ ...c, desde: Math.max(desde, nivelDe(t.tabla, c.nombre)) }))
+  };
+});
+const adaptadores = `${JSON.stringify({ version: 1, contrato: posteriores.length, tablas: conNivel }, null, 2)}\n`;
 
 const conTabla = (sql, t, fila) =>
   sql.replaceAll('$T', t.tabla).replaceAll('$E', t.entidad).replaceAll('$K', `CAST(${fila}."${t.clave}" AS TEXT)`);
@@ -235,8 +265,7 @@ const disparadorAu = (t) => `CREATE TRIGGER sc_sync_${t.tabla}_au AFTER UPDATE O
   .join(', ')} ON "${t.tabla}" BEGIN
 ${marcar(t, 'NEW')}END;
 `;
-for (const t of delEsquema1) {
-  const relleno = `
+const identidades = (t) => `
 -- ${t.tabla} (${t.entidad})
 INSERT INTO sc_sync_identidades (tabla, clave, registro)
     SELECT '${t.tabla}', CAST("${t.clave}" AS TEXT), lower(hex(randomblob(16))) FROM "${t.tabla}";
@@ -246,8 +275,7 @@ INSERT INTO sc_sync_diario (registro)
     SELECT i.registro FROM "${t.tabla}" f JOIN sc_sync_identidades i
     ON i.tabla = '${t.tabla}' AND i.clave = CAST(f."${t.clave}" AS TEXT)${t.publicar_si ? ` WHERE f.${t.publicar_si}` : ''};
 `;
-  reconstruir += relleno;
-  sql += `${relleno}CREATE TRIGGER sc_sync_${t.tabla}_ai AFTER INSERT ON "${t.tabla}" BEGIN
+const disparadores = (t) => `CREATE TRIGGER sc_sync_${t.tabla}_ai AFTER INSERT ON "${t.tabla}" BEGIN
     INSERT INTO sc_sync_identidades (tabla, clave, registro)
         VALUES ('${t.tabla}', ${conTabla('$K', t, 'NEW')},
             coalesce((SELECT registro FROM sc_sync_control WHERE id = 1), lower(hex(randomblob(16)))))
@@ -257,13 +285,31 @@ ${disparadorAu(t)}CREATE TRIGGER sc_sync_${t.tabla}_ad AFTER DELETE ON "${t.tabl
     UPDATE sc_sync_identidades SET eliminado = 1 WHERE tabla = '${t.tabla}' AND clave = ${conTabla('$K', t, 'OLD')};
 ${marcar(t, 'OLD')}END;
 `;
+for (const t of delEsquema1) {
+  reconstruir += identidades(t);
+  sql += identidades(t) + disparadores(t);
+}
+
+// Cada migración con la marca lleva los disparadores de las tablas que crea y rehace los
+// de cambios de las tablas a las que añade columnas.
+for (const m of posteriores.filter((m) => m.sql.includes(MARCA))) {
+  const propio = m.sql.slice(0, m.sql.indexOf(MARCA) + MARCA.length);
+  const partes = resueltas.flatMap((t) => {
+    if (crea(propio, t.tabla)) return [`\n-- ${t.tabla} (${t.entidad})\n${disparadores(t)}`];
+    return propio.includes(`\nALTER TABLE "${t.tabla}" `)
+      ? [`\nDROP TRIGGER sc_sync_${t.tabla}_au;\n${disparadorAu(t)}`]
+      : [];
+  });
+  m.generada = propio + partes.join('');
+  m.sql = m.generada;
 }
 
 // Una tabla cuyas columnas compartidas cambiaron después del esquema 1 necesita su
 // disparador de cambios rehecho, idéntico al que se generaría hoy.
 const nombres = (t) => t.columnas.map((c) => c.nombre).join();
-for (const [i, t] of resueltas.entries()) {
-  if (nombres(t) !== nombres(delEsquema1[i]) && !posteriores.some((m) => m.includes(disparadorAu(t)))) {
+for (const antes of delEsquema1) {
+  const t = resueltas.find((x) => x.tabla === antes.tabla);
+  if (nombres(t) !== nombres(antes) && !posteriores.some((m) => m.sql.includes(disparadorAu(t)))) {
     console.error(`Falta rehacer en una migración posterior:\nDROP TRIGGER sc_sync_${t.tabla}_au;\n${disparadorAu(t)}`);
     process.exit(1);
   }
@@ -272,7 +318,8 @@ for (const [i, t] of resueltas.entries()) {
 const salidas = [
   ['src-tauri/sincronizacion/adaptadores-v1.json', adaptadores],
   ['src-tauri/migrations/V2__sincronizacion.sql', sql],
-  ['src-tauri/sincronizacion/reconstruir-v1.sql', reconstruir]
+  ['src-tauri/sincronizacion/reconstruir-v1.sql', reconstruir],
+  ...posteriores.filter((m) => m.generada).map((m) => [m.ruta, m.generada])
 ];
 // Capital Mobile recibe los mismos bytes como constantes Dart.
 const dart = `// Generado por scripts/generar-sincronizacion.mjs de NB Capital. No se edita a mano.
@@ -297,11 +344,22 @@ ${adaptadores}''';
 /// Migraciones del escritorio posteriores a la 2, en orden (la 3 primero): el
 /// teléfono las aplica igual para que una copia se lea en los dos.
 const List<String> migracionesPosterioresSincronizacion = [
-${posteriores.map((m) => `  r'''\n${m}''',\n`).join('')}];
+${posteriores.map((m) => `  r'''\n${m.sql}''',\n`).join('')}];
 `;
 
 /** Clases de Dart de las tablas que no son una entidad con nombre propio en singular. */
-const CLASES = { user_profiles: 'UserProfile', import_batches: 'LoteImportado' };
+const CLASES = {
+  user_profiles: 'UserProfile',
+  import_batches: 'LoteImportado',
+  // Las reglas del teléfono ya usan el nombre corto para lo que enseñan.
+  future_decisions: 'FilaDecision',
+  future_assumptions: 'FilaSupuestos',
+  shop_profiles: 'FilaNegocio',
+  shop_products: 'FilaArticulo',
+  shop_sales: 'FilaVenta',
+  shop_sale_items: 'FilaVendido',
+  shop_day_closes: 'FilaCaja'
+};
 
 /**
  * Las tablas del esquema vigente, escritas para que Drift genere sus clases. Solo sirven para
@@ -311,7 +369,7 @@ function tablasDrift() {
   const db = new DatabaseSync(':memory:');
   db.exec(esquema);
   db.exec(sql);
-  for (const m of posteriores) db.exec(m);
+  for (const m of posteriores) db.exec(m.sql);
   const nombres = [...resueltas.map((t) => [t.tabla, t.entidad]), ['import_batches', 'lote']];
   const pascal = (e) => e.replace(/(^|_)([a-z])/g, (_, __, l) => l.toUpperCase());
   const cuerpo = nombres.map(([tabla, entidad]) => {
@@ -344,8 +402,8 @@ if (process.argv.includes('--comprobar')) {
     console.error(`Sincronización desactualizada: ${distintos.map(([r]) => r).join(', ')}`);
     process.exit(1);
   }
-  console.log('Sincronización: adaptadores y esquema 2 al día.');
+  console.log('Sincronización: adaptadores y esquema al día.');
 } else {
   for (const [r, c] of salidas) writeFileSync(resolve(ROOT, r), c);
-  console.log(`Generados ${resueltas.length} adaptadores y el esquema 2.`);
+  console.log(`Generados ${resueltas.length} adaptadores y su esquema.`);
 }

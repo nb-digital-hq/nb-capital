@@ -2,7 +2,7 @@
 
 > **Estado:** Implementado.
 
-La interfaz accede a Rust exclusivamente mediante `src/lib/core/ipc/`. Los 157 comandos registrados en
+La interfaz accede a Rust exclusivamente mediante `src/lib/core/ipc/`. Los 192 comandos registrados en
 `src-tauri/src/lib.rs` tienen envoltorios tipados en `src/lib/core/ipc/index.ts`. Su implementación está en
 `src-tauri/src/comandos.rs`. El guardián comprueba que cada comando tiene envoltorio y un consumidor en las vistas. Esto no sustituye
 el recorrido funcional de cada flujo antes de publicar.
@@ -40,6 +40,8 @@ primer commit. Tras un cambio intencional, se revisan los archivos regenerados y
 | Inversiones y activos | Operaciones, precios manuales, cotizaciones con permiso, archivo, activos y registros |
 | El Cuaderno | Clientes, acuerdos, calendario de cuotas, abonos y recibos |
 | Gastos compartidos | Grupos, integrantes, gastos, saldos, transferencias mínimas y resumen en texto |
+| Experiencias | Tu futuro (punto de partida, decisiones y supuestos), El río del dinero y El cierre del mes |
+| El Mostrador | Negocio, artículos, entradas, ventas, anulación, resumen y caja del día |
 | Suscripciones y mercado | Radar, cobros, detección; productos, precios e historial |
 | Laboratorio | Amortización, interés compuesto, abono a capital, CDT, tasas y conversión |
 | NB Hub | Estado del enlace, respuesta a solicitudes, revocación y frecuencia de copia |
@@ -90,8 +92,8 @@ emite `datos:cambio` sin contenido para invalidar las lecturas de las vistas. Es
 
 Las pruebas del puente verifican los nombres de argumentos, la serialización JSON del perfil y la normalización
 de errores. Las pruebas de Rust comprueban la lógica de dominio y la restauración de una copia móvil de prueba.
-La interfaz tiene los once espacios de finanzas con sus subvistas y pasa tipos, lint y sus pruebas. Los controles estáticos
-comprueban la conexión de los 157 comandos. El recorrido funcional en el runtime y los paquetes necesitan su
+La interfaz tiene los quince espacios de finanzas con sus subvistas y pasa tipos, lint y sus pruebas. Los controles estáticos
+comprueban la conexión de los 192 comandos. El recorrido funcional en el runtime y los paquetes necesitan su
 propia evidencia; el producto no se declara publicado por tener esas comprobaciones correctas.
 
 El resultado de `salud` incluye `gestionadaPorHub`, resuelto por Rust desde la marca junto al ejecutable.

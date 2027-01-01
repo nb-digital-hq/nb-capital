@@ -13,6 +13,7 @@ pub mod bandeja;
 pub mod bolsillos;
 pub mod capacidades_compartidas;
 pub mod categorias;
+pub mod cierre;
 pub mod comandos;
 pub mod copia;
 pub mod copia_cifrada;
@@ -27,6 +28,7 @@ pub mod enlace_hub;
 pub mod error;
 pub mod fechas;
 pub mod frecuencia_compartida;
+pub mod futuro;
 pub mod geometria;
 pub mod grupos;
 pub mod hub;
@@ -37,6 +39,7 @@ pub mod inversiones;
 pub mod laboratorio;
 pub mod mercado;
 pub mod metas;
+pub mod mostrador;
 pub mod movimientos;
 pub mod net;
 pub mod ordenes;
@@ -50,6 +53,7 @@ pub mod productos;
 pub mod puente_precios;
 pub mod puentes_entrada;
 pub mod recibos;
+pub mod rio;
 pub mod sincronizacion;
 pub mod suite;
 pub mod suscripciones;
@@ -516,6 +520,30 @@ fn arrancar(
             ordenes::tasas_listar,
             ordenes::tasa_fijar,
             ordenes::convertir,
+            ordenes::futuro_partida,
+            ordenes::futuro_decisiones,
+            ordenes::futuro_guardar_decision,
+            ordenes::futuro_borrar_decision,
+            ordenes::futuro_guardar_supuestos,
+            ordenes::rio,
+            ordenes::rio_rama,
+            ordenes::cierre_ver,
+            ordenes::cierre_marcar_paso,
+            ordenes::cierre_cerrar,
+            ordenes::hallazgo_marcar_revisado,
+            ordenes::mostrador_negocio,
+            ordenes::mostrador_guardar_negocio,
+            ordenes::mostrador_articulos,
+            ordenes::mostrador_crear_articulo,
+            ordenes::mostrador_editar_articulo,
+            ordenes::mostrador_archivar_articulo,
+            ordenes::mostrador_registrar_entrada,
+            ordenes::mostrador_registrar_venta,
+            ordenes::mostrador_marcar_anulada,
+            ordenes::mostrador_ventas,
+            ordenes::mostrador_resumen,
+            ordenes::mostrador_caja,
+            ordenes::mostrador_cerrar_caja,
             ordenes::panel,
             ordenes::panel_wrapped,
             ordenes::panel_por_categoria,
@@ -529,7 +557,7 @@ fn arrancar(
             comandos::factura_qr_elegir,
             comandos::factura_qr_texto,
             comandos::ticket_elegir,
-            comandos::meta_imagen_poner,
+            comandos::meta_imagen_quitar,
             comandos::meta_imagen,
             comandos::cuaderno_recibo_pdf,
             comandos::cotizaciones_actualizar,

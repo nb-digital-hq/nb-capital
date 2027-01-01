@@ -82,6 +82,10 @@ const RUTAS = [
   '/metas',
   '/deudas',
   '/inversiones',
+  '/futuro',
+  '/rio',
+  '/cierre',
+  '/mostrador',
   '/cuaderno',
   '/grupos',
   '/suscripciones',
@@ -99,6 +103,7 @@ for (const [espacio, ids] of [
   ['cuentas', ['tarjetas', 'cdts']],
   ['metas', ['deseos']],
   ['inversiones', ['activos']],
+  ['mostrador', ['articulos', 'ventas', 'caja']],
   ['suscripciones', ['mercado']],
   ['laboratorio', ['compuesto', 'abono', 'cdt', 'divisas']],
   ['perfil', ['categorias']]

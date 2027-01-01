@@ -6,7 +6,9 @@
  * Los campos técnicos (identificadores, marcas de tiempo internas, JSON) no se
  * muestran: no ayudan a decidir qué versión conservar.
  */
+import { enPorciento } from '#lib/core/dinero.ts';
 import { tc } from './capital/index.ts';
+import { textosExperiencias as x } from './experiencias/index.ts';
 import { idioma } from './idioma.svelte';
 
 type Rotulos = Record<string, readonly [es: string, en: string, pt: string]>;
@@ -108,7 +110,40 @@ const ROTULOS: Rotulos = {
   value: ['Valor', 'Value', 'Valor'],
   value_minor: ['Valor', 'Value', 'Valor'],
   wanted_by: ['Para cuándo', 'By when', 'Para quando'],
-  withholding_bp: ['Retención', 'Withholding', 'Imposto retido']
+  withholding_bp: ['Retención', 'Withholding', 'Imposto retido'],
+  scene: ['Ilustración', 'Illustration', 'Ilustração'],
+  photo: ['Foto', 'Photo', 'Foto'],
+  logo: ['Logo', 'Logo', 'Logo'],
+  quantity: ['Cantidad', 'Quantity', 'Quantidade'],
+  plan: ['Plan', 'Plan', 'Plano'],
+  template: ['Decisión', 'Decision', 'Decisão'],
+  starts_on: ['Empieza', 'Starts', 'Começa'],
+  down_minor: ['Cuota inicial', 'Down payment', 'Entrada'],
+  monthly_minor: ['Cada mes', 'Each month', 'Por mês'],
+  once_minor: ['Una sola vez', 'One time', 'Uma única vez'],
+  income_minor: ['Ingresos', 'Income', 'Receitas'],
+  share_bp: ['Parte', 'Share', 'Parte'],
+  enabled: ['Encendida', 'On', 'Ligada'],
+  expense_minor: ['Gastos', 'Expenses', 'Gastos'],
+  variation_minor: ['Variación', 'Variation', 'Variação'],
+  yield_bp: ['Rendimiento', 'Yield', 'Rendimento'],
+  month: ['Mes', 'Month', 'Mês'],
+  steps: ['Pasos vistos', 'Steps seen', 'Passos vistos'],
+  reviewed_on: ['Revisado el', 'Reviewed on', 'Revisado em'],
+  contact: ['Contacto', 'Contact', 'Contato'],
+  cost_minor: ['Costo', 'Cost', 'Custo'],
+  tracks_stock: ['Cuenta existencias', 'Counts stock', 'Conta estoque'],
+  low_stock: ['Avisar cuando queden', 'Warn when left', 'Avisar quando restarem'],
+  unit_cost_minor: ['Costo de cada uno', 'Cost of each', 'Custo de cada um'],
+  sold_at: ['Vendido el', 'Sold on', 'Vendido em'],
+  discount_minor: ['Descuento', 'Discount', 'Desconto'],
+  method: ['Cómo pagó', 'How they paid', 'Como pagou'],
+  voided_at: ['Anulada el', 'Voided on', 'Anulada em'],
+  unit_price_minor: ['Precio de cada uno', 'Price of each', 'Preço de cada um'],
+  opening_minor: ['Base de la caja', 'Starting cash', 'Caixa inicial'],
+  expected_minor: ['Debía haber', 'Expected', 'Deveria haver'],
+  counted_minor: ['Contado', 'Counted', 'Contado'],
+  day: ['Día', 'Day', 'Dia']
 };
 
 const OTRO = ['Otro dato', 'Other detail', 'Outro dado'] as const;
@@ -144,7 +179,7 @@ export function rotuloCampo(campo: string): string {
 }
 
 const BOOLEANO =
-  /^(is_me|archived|auto_renew|include_in_net_worth|discreet_notifications|pending|quote_online|rented|rollover)$/;
+  /^(is_me|archived|auto_renew|include_in_net_worth|discreet_notifications|pending|quote_online|rented|rollover|enabled|tracks_stock)$/;
 const FECHA_ISO = /^\d{4}-\d{2}-\d{2}(T[\d:.]+(Z|[+-]\d{2}:?\d{2})?)?$/;
 
 function fecha(campo: string, valor: string, numero: number): string | null {
@@ -180,7 +215,7 @@ function cifra(campo: string, numero: number): string | null {
   if (!Number.isFinite(numero)) return null;
   if (campo.endsWith('_minor')) return numeroLocal(numero / 100);
   if (campo.endsWith('_e8')) return numeroLocal(numero / 1e8, 8);
-  if (campo.endsWith('_bp')) return `${numeroLocal(numero / 100)}\u00a0%`;
+  if (campo.endsWith('_bp')) return enPorciento(numeroLocal(numero / 100), idioma());
   return null;
 }
 
@@ -203,7 +238,9 @@ function codigo(campo: string, valor: string): string | null {
     need_level: [tc.deseos.niveles],
     side: [tc.inversiones.lados],
     split_mode: [{ equal: tc.grupos.iguales, exact: tc.grupos.exactos }],
-    country_code: [tc.paises]
+    country_code: [tc.paises],
+    scene: [x.metas.escenas],
+    method: [x.mostrador.metodos]
   };
   for (const g of grupos[campo] ?? []) if (Object.hasOwn(g, valor)) return g[valor] ?? null;
   return null;
@@ -212,6 +249,8 @@ function codigo(campo: string, valor: string): string | null {
 /** Un valor tal como lo leería una persona: fechas, horas, sí/no y cifras locales. */
 export function valorCampo(campo: string, valor: string | null): string {
   if (valor === null || valor === '') return '—';
+  // Una foto viaja como texto: enseñarla letra a letra no ayuda a decidir.
+  if (valor.startsWith('data:')) return SI[posicion()];
   const numero = valor.trim() === '' ? Number.NaN : Number(valor);
   const legible =
     codigo(campo, valor) ??

@@ -7,6 +7,26 @@ use crate::error::{ScError, ScResult};
 
 const MAX: u64 = 8 * 1024 * 1024;
 
+/// Una imagen reducida viaja dentro de su fila al otro equipo, y una fila no pasa de 64 KiB.
+const MAX_PEQUENA: usize = 48 * 1024;
+
+/// Si `imagen` falta o es un `data:` de una imagen pequeña. La interfaz ya la redujo; aquí se
+/// comprueba, porque también puede llegar de otro equipo.
+#[must_use]
+pub fn pequena_ok(imagen: Option<&str>) -> bool {
+    imagen.is_none_or(|i| {
+        i.len() <= MAX_PEQUENA
+            && ["image/webp", "image/jpeg", "image/png"].iter().any(|t| {
+                i.strip_prefix(&format!("data:{t};base64,"))
+                    .is_some_and(|b| {
+                        !b.is_empty()
+                            && b.bytes()
+                                .all(|c| c.is_ascii_alphanumeric() || b"+/=".contains(&c))
+                    })
+            })
+    })
+}
+
 #[must_use]
 pub fn tipo(bytes: &[u8]) -> Option<&'static str> {
     match bytes {

@@ -35,7 +35,17 @@ const es = {
     suscripcion: 'Suscripción',
     producto: 'Producto del mercado',
     precio: 'Precio anotado',
-    tasa: 'Tasa de cambio'
+    tasa: 'Tasa de cambio',
+    decision_futura: 'Decisión de Tu futuro',
+    supuestos_futuro: 'Supuestos de Tu futuro',
+    cierre_mes: 'Cierre de un mes',
+    aviso_revisado: 'Aviso ya revisado',
+    negocio: 'Datos del negocio',
+    articulo: 'Artículo del mostrador',
+    entrada_mercancia: 'Entrada de mercancía',
+    venta: 'Venta',
+    articulo_vendido: 'Artículo vendido',
+    caja_dia: 'Cierre de caja'
   },
   enlace: {
     titulo: 'Teléfono',
@@ -108,7 +118,17 @@ const en: Forma<typeof es> = {
     suscripcion: 'Subscription',
     producto: 'Market product',
     precio: 'Recorded price',
-    tasa: 'Exchange rate'
+    tasa: 'Exchange rate',
+    decision_futura: 'Your future decision',
+    supuestos_futuro: 'Your future assumptions',
+    cierre_mes: 'Month close',
+    aviso_revisado: 'Reviewed notice',
+    negocio: 'Business details',
+    articulo: 'Counter item',
+    entrada_mercancia: 'Stock entry',
+    venta: 'Sale',
+    articulo_vendido: 'Item sold',
+    caja_dia: 'Till close'
   },
   enlace: {
     titulo: 'Phone',
@@ -181,7 +201,17 @@ const pt: Forma<typeof es> = {
     suscripcion: 'Assinatura',
     producto: 'Produto do mercado',
     precio: 'Preço anotado',
-    tasa: 'Taxa de câmbio'
+    tasa: 'Taxa de câmbio',
+    decision_futura: 'Decisão de Seu futuro',
+    supuestos_futuro: 'Suposições de Seu futuro',
+    cierre_mes: 'Fechamento de um mês',
+    aviso_revisado: 'Aviso já revisado',
+    negocio: 'Dados do negócio',
+    articulo: 'Item do balcão',
+    entrada_mercancia: 'Entrada de mercadoria',
+    venta: 'Venda',
+    articulo_vendido: 'Item vendido',
+    caja_dia: 'Fechamento de caixa'
   },
   enlace: {
     titulo: 'Celular',

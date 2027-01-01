@@ -253,7 +253,7 @@ export async function sembrar({ invocar }) {
   });
 
   // Metas, hitos y deseos.
-  const meta = async (titulo, historia, objetivo, dias, b, ritmo = 'monthly') =>
+  const meta = async (titulo, historia, objetivo, dias, b, escena = null, ritmo = 'monthly') =>
     invocar('meta_crear', {
       meta: {
         titulo,
@@ -262,7 +262,9 @@ export async function sembrar({ invocar }) {
         moneda: 'COP',
         fechaLimite: dias ? enDias(dias) : null,
         bolsillo: b,
-        ritmo
+        ritmo,
+        foto: null,
+        escena
       }
     });
   const cartagena = await meta(
@@ -270,7 +272,8 @@ export async function sembrar({ invocar }) {
     'Una semana con la familia en vacaciones de mitad de año.',
     4_800_000,
     190,
-    viaje
+    viaje,
+    'travel'
   );
   await invocar('hito_crear', {
     meta: cartagena,
@@ -284,9 +287,9 @@ export async function sembrar({ invocar }) {
     monto: pesos(2_200_000),
     fecha: enDias(120)
   });
-  await meta('Fondo de seis meses', 'Dormir tranquilo si algo pasa.', 18_000_000, 540, emergencias);
-  await meta('Cuota inicial de vivienda', 'Dejar de pagar arriendo.', 60_000_000, 1460, null);
-  await meta('Curso de inglés', null, 2_400_000, 120, null, 'weekly');
+  await meta('Fondo de seis meses', 'Dormir tranquilo si algo pasa.', 18_000_000, 540, emergencias, 'rainy');
+  await meta('Cuota inicial de vivienda', 'Dejar de pagar arriendo.', 60_000_000, 1460, null, 'home');
+  await meta('Curso de inglés', null, 2_400_000, 120, null, 'study', 'weekly');
   for (const [titulo, precio, prioridad, nivel, dias] of [
     ['Silla ergonómica', 890_000, 1, 'need', 45],
     ['Audífonos inalámbricos', 420_000, 2, 'want', 30],
@@ -582,6 +585,94 @@ export async function sembrar({ invocar }) {
   await precio(aceite, null, null, 'Mayorista', 42_000, 3000, 15);
   const huevos = await precio(null, 'Huevos', 'unit', 'Plaza', 16_500, 30, 60);
   await precio(huevos, null, null, 'Supermercado La Cosecha', 19_800, 30, 7);
+
+  // Tu futuro: un plan con carro y otro con casa.
+  const mesEn = (n) => enDias(30 * n).slice(0, 7);
+  const decision = (datos) =>
+    invocar('futuro_guardar_decision', {
+      decision: {
+        id: null,
+        plan: 1,
+        titulo: null,
+        meses: 0,
+        precioMinor: 0,
+        inicialMinor: 0,
+        tasaEaBp: 0,
+        mensualMinor: 0,
+        unicoMinor: 0,
+        ingresoMinor: 0,
+        parteBp: 0,
+        deuda: null,
+        activa: true,
+        ...datos
+      }
+    });
+  await decision({
+    tipo: 'purchase',
+    plantilla: 'car',
+    empieza: mesEn(8),
+    meses: 48,
+    precioMinor: pesos(52_000_000),
+    inicialMinor: pesos(12_000_000),
+    tasaEaBp: 1_750,
+    mensualMinor: pesos(350_000)
+  });
+  await decision({ tipo: 'job', plantilla: 'job', empieza: mesEn(4), ingresoMinor: pesos(9_200_000) });
+  await decision({
+    plan: 2,
+    tipo: 'expense',
+    plantilla: 'trip',
+    empieza: mesEn(6),
+    meses: 0,
+    unicoMinor: pesos(4_800_000)
+  });
+
+  // El Mostrador: una tienda pequeña de repostería.
+  await invocar('mostrador_guardar_negocio', {
+    negocio: { nombre: 'Dulce Nube', contacto: '300 555 0147', logo: null, cuenta: billetera }
+  });
+  const articulo = (nombre, precio, costo, icono, iniciales = null, avisarEn = 3) =>
+    invocar('mostrador_crear_articulo', {
+      articulo: {
+        nombre,
+        precioMinor: pesos(precio),
+        costoMinor: costo === null ? null : pesos(costo),
+        conExistencias: iniciales !== null,
+        avisarEn,
+        foto: null,
+        icono,
+        iniciales: iniciales ?? 0
+      }
+    });
+  const torta = await articulo('Torta de zanahoria', 58_000, 27_000, 'regalo', 6);
+  const galletas = await articulo('Galletas x 6', 14_000, 5_200, 'cubiertos', 24, 6);
+  const brownie = await articulo('Brownie', 6_500, 2_400, 'cubiertos', 30, 8);
+  const cafeListo = await articulo('Café', 4_000, 1_100, 'corazon');
+  await articulo('Domicilio', 7_000, null, 'bus');
+  const vender = (lineas, metodo, extra = {}) =>
+    invocar('mostrador_registrar_venta', {
+      venta: {
+        lineas: lineas.map(([id, nombre, cantidad, precio]) => ({
+          articulo: id,
+          nombre,
+          cantidad,
+          precioMinor: pesos(precio)
+        })),
+        descuentoMinor: 0,
+        metodo,
+        cuenta: metodo === 'credit' ? null : billetera,
+        cliente: null,
+        cuotas: 1,
+        cadaDias: 30,
+        nota: null,
+        ...extra
+      }
+    });
+  await vender([[brownie, 'Brownie', 4, 6_500], [cafeListo, 'Café', 4, 4_000]], 'cash');
+  await vender([[torta, 'Torta de zanahoria', 1, 58_000]], 'transfer');
+  await vender([[galletas, 'Galletas x 6', 3, 14_000]], 'card', { descuentoMinor: pesos(2_000) });
+  await vender([[torta, 'Torta de zanahoria', 2, 58_000]], 'credit', { cliente: marta, cuotas: 2 });
+  await vender([[brownie, 'Brownie', 20, 6_500]], 'cash');
 
   await esperar(200);
 }

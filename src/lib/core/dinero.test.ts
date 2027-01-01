@@ -3,14 +3,28 @@ import {
   aBp,
   aDecimal,
   aMinor,
+  aproximado,
   decimales,
   dinero,
+  estimado,
   porcentaje,
   precioUnitario,
   unidades
 } from './dinero';
 
 describe('dinero', () => {
+  it('una estimación no presume céntimos', () => {
+    expect(estimado(12_048_381_634)).toBe(12_048_381_600);
+    expect(estimado(-251)).toBe(-300);
+    expect(estimado(0)).toBe(0);
+  });
+  it('lo lejano se redondea a cuatro cifras', () => {
+    expect(aproximado(15_455_891_400)).toBe(15_460_000_000);
+    expect(aproximado(-3_393_509_700)).toBe(-3_394_000_000);
+    expect(aproximado(12_345)).toBe(12_300);
+    expect(aproximado(0)).toBe(0);
+  });
+
   it('lee lo que la persona escribe en cualquier convención', () => {
     expect(aMinor('1.250.000')).toBe(125_000_000);
     expect(aMinor('1,250,000.50')).toBe(125_000_050);

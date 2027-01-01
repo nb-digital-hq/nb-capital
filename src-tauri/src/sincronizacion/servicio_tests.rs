@@ -1,6 +1,6 @@
 use super::*;
 use crate::db::BaseDeDatos;
-use crate::sincronizacion::contrato::Entidad;
+use crate::sincronizacion::contrato::{Entidad, CONTRATO};
 fn base_con_perfil() -> crate::db::BaseDeDatos {
     crate::perfil::pruebas::base_con_perfil()
 }
@@ -18,8 +18,15 @@ fn contar(db: &BaseDeDatos, sql: &str) -> i64 {
 
 /// Lo que un teléfono enviaría: sus cambios pendientes con la base compartida.
 fn pendientes(telefono: &BaseDeDatos, nodo: &Identificador) -> Option<Lote> {
-    let (cambios, _, _) =
-        pagina(&mut telefono.conexion().unwrap(), &id('f'), 0, MAX_CAMBIOS).unwrap();
+    let (cambios, _, _) = pagina(
+        &mut telefono.conexion().unwrap(),
+        &id('f'),
+        0,
+        MAX_CAMBIOS,
+        CONTRATO,
+        false,
+    )
+    .unwrap();
     let cambios: Vec<Cambio> = cambios
         .into_iter()
         .filter(|c| {
@@ -60,6 +67,8 @@ fn sincronizar(
             epoca: None,
             cursor,
             lote,
+            contrato: CONTRATO,
+            eco: false,
         },
     )
     .unwrap();
@@ -173,6 +182,8 @@ fn un_reintento_no_duplica_y_una_baja_se_propaga() {
                 epoca: None,
                 cursor: 0,
                 lote: Some(lote.clone()),
+                contrato: CONTRATO,
+                eco: false,
             },
         )
         .unwrap();
@@ -312,6 +323,8 @@ fn los_datos_del_par_se_validan_contra_el_contrato() {
                 lote: id('5'),
                 cambios: vec![cambio, otro],
             }),
+            contrato: CONTRATO,
+            eco: false,
         },
     )
     .unwrap();
@@ -330,6 +343,8 @@ fn una_restauracion_cambia_la_epoca_y_obliga_a_releer() {
             epoca: None,
             cursor: 0,
             lote: None,
+            contrato: CONTRATO,
+            eco: false,
         },
     )
     .unwrap();
@@ -349,6 +364,8 @@ fn una_restauracion_cambia_la_epoca_y_obliga_a_releer() {
             epoca: Some(r.epoca),
             cursor: r.cursor,
             lote: None,
+            contrato: CONTRATO,
+            eco: false,
         },
     )
     .unwrap();
@@ -396,7 +413,9 @@ fn un_par_no_puede_escribir_en_nombre_de_otro_nodo() {
             version: 1,
             epoca: None,
             cursor: 0,
-            lote: Some(lote)
+            lote: Some(lote),
+            contrato: CONTRATO,
+            eco: false,
         },
     )
     .is_err());
@@ -566,4 +585,95 @@ fn un_acuerdo_del_cuaderno_viaja_con_su_cliente_y_sus_abonos() {
         contar(&pc, "SELECT sum(amount_minor) FROM notebook_payments"),
         50_000
     );
+}
+
+fn con_meta_y_articulo() -> BaseDeDatos {
+    let db = base_con_perfil();
+    db.conexion()
+        .unwrap()
+        .execute_batch(
+            "INSERT INTO goals (title, target_minor, currency, scene) VALUES ('Viaje', 5000, 'COP', 'travel');
+             INSERT INTO shop_products (name, price_minor, currency) VALUES ('Pan', 500, 'COP');",
+        )
+        .unwrap();
+    db
+}
+
+fn meta(cambios: &[Cambio]) -> &Cambio {
+    cambios.iter().find(|c| c.entidad == Entidad::Meta).unwrap()
+}
+
+#[test]
+fn a_un_telefono_de_la_1_0_no_le_llega_lo_que_no_conoce() {
+    let pc = con_meta_y_articulo();
+    let mut conn = pc.conexion().unwrap();
+    let (antes, cursor, mas) = pagina(&mut conn, &id('a'), 0, MAX_CAMBIOS, 1, false).unwrap();
+    assert!(antes.iter().all(|c| c.entidad != Entidad::Articulo));
+    assert!(!meta(&antes).datos.as_ref().unwrap().contains_key("scene"));
+    assert!(!mas);
+    let (ahora, hasta, _) = pagina(&mut conn, &id('a'), 0, MAX_CAMBIOS, CONTRATO, false).unwrap();
+    assert!(ahora.iter().any(|c| c.entidad == Entidad::Articulo));
+    assert_eq!(meta(&ahora).datos.as_ref().unwrap()["scene"], "travel");
+    assert_eq!(cursor, hasta);
+}
+
+#[test]
+fn una_edicion_de_un_telefono_de_la_1_0_no_borra_lo_que_no_conoce() {
+    let pc = con_meta_y_articulo();
+    let nodo = id('a');
+    let pedir = |cursor, lote| {
+        atender(
+            &mut pc.conexion().unwrap(),
+            &nodo,
+            serde_json::from_value(serde_json::json!({
+                "version": 1, "epoca": null, "cursor": cursor, "lote": lote
+            }))
+            .unwrap(),
+        )
+        .unwrap()
+    };
+    let r = pedir(0, serde_json::Value::Null);
+    let mut cambio = meta(&r.cambios).clone();
+    cambio.id = id('7');
+    cambio.base += 1;
+    cambio
+        .datos
+        .as_mut()
+        .unwrap()
+        .insert("title".into(), "Viaje largo".into());
+    let r = pedir(
+        r.cursor,
+        serde_json::json!({"version": 1, "nodo": nodo, "lote": id('8'), "cambios": [cambio]}),
+    );
+    assert_eq!(r.resultados[0].estado, Estado::Aplicado);
+    assert_eq!(
+        contar(
+            &pc,
+            "SELECT count(*) FROM goals WHERE title = 'Viaje largo' AND scene = 'travel'"
+        ),
+        1
+    );
+
+    // Al actualizarse, vuelve a leer: la meta la escribió él, pero aquí tiene su ilustración.
+    let leer = |eco| {
+        atender(
+            &mut pc.conexion().unwrap(),
+            &nodo,
+            serde_json::from_value(serde_json::json!({
+                "version": 1, "epoca": null, "cursor": 0, "lote": null, "contrato": 2, "eco": eco
+            }))
+            .unwrap(),
+        )
+        .unwrap()
+    };
+    let metas = |r: &Respuesta| {
+        r.cambios
+            .iter()
+            .filter(|c| c.entidad == Entidad::Meta)
+            .count()
+    };
+    assert_eq!(metas(&leer(false)), 0);
+    let r = leer(true);
+    assert_eq!(meta(&r.cambios).datos.as_ref().unwrap()["scene"], "travel");
+    assert!(!r.mas);
 }

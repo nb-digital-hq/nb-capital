@@ -27,9 +27,9 @@ export async function reciboComoImagen(
   const escala = 2;
   const ancho = 520;
   const filas: [string, string][] = [
-    [t.total, dinero(a.aCobrarMinor, a.moneda)],
-    [t.pagado, dinero(a.pagadoMinor, a.moneda)],
-    [t.saldo, dinero(a.aCobrarMinor - a.pagadoMinor, a.moneda)]
+    [t.total, dinero(a.aCobrarMinor, a.moneda, { siempre: true })],
+    [t.pagado, dinero(a.pagadoMinor, a.moneda, { siempre: true })],
+    [t.saldo, dinero(a.aCobrarMinor - a.pagadoMinor, a.moneda, { siempre: true })]
   ];
   const ultimos = a.abonos.slice(0, 5);
   const alto = 260 + ultimos.length * 26;
@@ -72,7 +72,7 @@ export async function reciboComoImagen(
   for (const ab of ultimos) {
     c.fillStyle = color('--m3c-on-surface-variant');
     c.fillText(ab.fecha, 28, y);
-    const v = dinero(ab.montoMinor, a.moneda);
+    const v = dinero(ab.montoMinor, a.moneda, { siempre: true });
     c.fillStyle = color('--m3c-on-surface');
     c.fillText(v, ancho - 28 - c.measureText(v).width, y);
     y += 26;

@@ -9,18 +9,19 @@ sobrecargar la barra lateral.
 
 ## Decisión
 
-La barra lateral reúne la aplicación en once espacios y cuatro secciones, con Perfil y Ajustes al pie:
+La barra lateral reúne la aplicación en quince espacios y cinco secciones, con Perfil y Ajustes al pie:
 
 | Sección | Espacios |
 |---|---|
 | Tu dinero | Panel, Movimientos, Cuentas y productos, Bolsillos |
 | Planea | Metas y deseos, Deudas, Inversiones y activos |
-| Negocio y gente | El Cuaderno, Gastos compartidos |
+| Experiencias | Tu futuro, El río del dinero, El cierre del mes |
+| Negocio y gente | El Mostrador, El Cuaderno, Gastos compartidos |
 | Herramientas | Suscripciones y mercado, Laboratorio |
 
 Los espacios con varias vistas usan pestañas en cabecera y recuerdan la elegida (`?vista=`): **Cuentas** (Cuentas,
 Tarjetas de crédito, CDT), **Metas** (Tablero, Semáforo de deseos), **Inversiones** (Portafolio, Activos y
-arriendos), **Suscripciones** (Radar, Comparador del mercado) y **Laboratorio** (Amortización, Interés compuesto,
+arriendos), **El Mostrador** (Vender, Artículos, Ventas, Caja), **Suscripciones** (Radar, Comparador del mercado) y **Laboratorio** (Amortización, Interés compuesto,
 Abono a capital, CDT, Conversor). El resumen anual («Tu año») cuelga del Panel y marca el Panel como activo.
 
 Importar extractos y leer facturas electrónicas viven en Movimientos. Las categorías se administran en Perfil, junto a

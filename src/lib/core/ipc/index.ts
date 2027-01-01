@@ -236,8 +236,8 @@ export function facturaQrTexto(texto: string): Promise<FacturaQr | null> {
   return call<FacturaQr | null>('factura_qr_texto', { texto });
 }
 
-export function metaImagenPoner(titulo: string, id: number): Promise<boolean> {
-  return call<boolean>('meta_imagen_poner', { titulo, id });
+export function metaImagenQuitar(id: number): Promise<void> {
+  return call<void>('meta_imagen_quitar', { id });
 }
 
 export function metaImagen(id: number): Promise<string | null> {

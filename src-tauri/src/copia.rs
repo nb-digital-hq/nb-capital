@@ -101,7 +101,7 @@ pub struct Inspeccion {
 }
 
 /// El esquema que comparten el escritorio y el teléfono (ADR-014).
-pub const ESQUEMA_COMPARTIDO: u32 = 3;
+pub const ESQUEMA_COMPARTIDO: u32 = 4;
 
 /// Las tablas propias del escritorio: una copia que no las trae (la del
 /// teléfono) las deja como están en lugar de vaciarlas.
@@ -579,6 +579,53 @@ mod tests {
         // 1.000.000,5 × 0,0000098 = 9,80 USD.
         assert_eq!(i.valor_actual_minor, Some(980));
         drop(conn);
+        let _ = std::fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn una_copia_de_la_1_0_0_entra_entera_y_con_las_experiencias_vacias() {
+        let dir = carpeta("esquema3");
+        let rutas = Rutas::bajo(&dir).unwrap();
+        let archivo = dir.join("v100.sqlite");
+        {
+            let c = Connection::open(&archivo).unwrap();
+            for sql in [
+                include_str!("../migrations/V1__inicial.sql"),
+                include_str!("../migrations/V2__sincronizacion.sql"),
+                include_str!("../migrations/V3__inversiones_enteras.sql"),
+            ] {
+                c.execute_batch(sql).unwrap();
+            }
+            c.execute_batch(
+                "INSERT INTO user_profiles (name) VALUES ('Alex');
+                 INSERT INTO accounts (name, kind, currency) VALUES ('Banco', 'bank', 'COP');
+                 INSERT INTO goals (title, target_minor, currency) VALUES ('Viaje', 100, 'COP');
+                 PRAGMA user_version = 3;",
+            )
+            .unwrap();
+        }
+        let db = base_con_perfil();
+        db.conexion()
+            .unwrap()
+            .execute_batch(
+                "INSERT INTO shop_products (name, price_minor, currency) VALUES ('Pan', 1, 'COP')",
+            )
+            .unwrap();
+        restaurar(&db, &rutas, &archivo).unwrap();
+        let conn = db.conexion().unwrap();
+        let cuenta = |sql: &str| conn.query_row(sql, [], |f| f.get::<_, i64>(0)).unwrap();
+        assert_eq!(cuenta("SELECT count(*) FROM accounts"), 1);
+        assert_eq!(
+            cuenta("SELECT count(*) FROM goals WHERE title = 'Viaje' AND scene IS NULL"),
+            1
+        );
+        // Lo de aquí no se mezcla con la copia: restaurar es volver a como estaba.
+        assert_eq!(cuenta("SELECT count(*) FROM shop_products"), 0);
+        // Y todo lo restaurado tiene identidad para poder sincronizarse.
+        assert_eq!(
+            cuenta("SELECT count(*) FROM sc_sync_identidades WHERE tabla IN ('accounts', 'goals')"),
+            2
+        );
         let _ = std::fs::remove_dir_all(dir);
     }
 

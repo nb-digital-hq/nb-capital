@@ -37,6 +37,7 @@ const GUARDIANES = [
   ['generar-paletas', '--check'],
   ['generar-sincronizacion', '--comprobar'],
   ['exportar-textos-movil', '--comprobar'],
+  ['exportar-vectores-futuro', '--comprobar'],
   ['check-ui'],
   ['check-i18n'],
   ['check-error-contract'],

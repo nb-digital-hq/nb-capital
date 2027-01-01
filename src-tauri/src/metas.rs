@@ -28,7 +28,18 @@ pub struct NuevaMeta {
     pub bolsillo: Option<i64>,
     /// `weekly` o `monthly`.
     pub ritmo: String,
+    /// `data:` de una imagen pequeña, que se sincroniza con la meta.
+    #[serde(default)]
+    pub foto: Option<String>,
+    /// La ilustración que se pinta con el avance: una de [`ESCENAS`].
+    #[serde(default)]
+    pub escena: Option<String>,
 }
+
+/// Las ilustraciones que saben dibujar las dos aplicaciones.
+pub const ESCENAS: [&str; 8] = [
+    "travel", "home", "car", "study", "tech", "family", "rainy", "business",
+];
 
 #[derive(Debug, Clone, Serialize, TS)]
 #[ts(export, export_to = "../../src/lib/bindings/")]
@@ -52,6 +63,8 @@ pub struct Meta {
     pub titulo: String,
     pub historia: Option<String>,
     pub tiene_imagen: bool,
+    pub foto: Option<String>,
+    pub escena: Option<String>,
     #[ts(type = "number")]
     pub objetivo_minor: i64,
     /// Lo ahorrado en su bolsillo, en la moneda de la meta.
@@ -86,6 +99,8 @@ pub fn aporte(falta: i64, periodos: u32) -> i64 {
 
 fn validar(m: &NuevaMeta) -> ScResult<()> {
     if m.titulo.trim().is_empty()
+        || !crate::imagenes::pequena_ok(m.foto.as_deref())
+        || m.escena.as_deref().is_some_and(|e| !ESCENAS.contains(&e))
         || m.titulo.chars().count() > 80
         || m.historia
             .as_deref()
@@ -117,8 +132,8 @@ pub fn crear(db: &BaseDeDatos, m: &NuevaMeta) -> ScResult<i64> {
         ((n / 3) % 2) as f64 * 0.5 + 0.24,
     );
     conn.execute(
-        "INSERT INTO goals (title, story, target_minor, currency, deadline_on, pocket_id, cadence, board_x, board_y)
-         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)",
+        "INSERT INTO goals (title, story, target_minor, currency, deadline_on, pocket_id, cadence, board_x, board_y, photo, scene)
+         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11)",
         params![
             m.titulo.trim(),
             m.historia,
@@ -128,7 +143,9 @@ pub fn crear(db: &BaseDeDatos, m: &NuevaMeta) -> ScResult<i64> {
             m.bolsillo,
             m.ritmo,
             x,
-            y
+            y,
+            m.foto,
+            m.escena
         ],
     )
     .map_err(fallo)?;
@@ -141,7 +158,7 @@ pub fn editar(db: &BaseDeDatos, id: i64, m: &NuevaMeta) -> ScResult<()> {
     if conn
         .execute(
             "UPDATE goals SET title = ?2, story = ?3, target_minor = ?4, currency = ?5,
-                deadline_on = ?6, pocket_id = ?7, cadence = ?8 WHERE id = ?1",
+                deadline_on = ?6, pocket_id = ?7, cadence = ?8, photo = ?9, scene = ?10 WHERE id = ?1",
             params![
                 id,
                 m.titulo.trim(),
@@ -150,7 +167,9 @@ pub fn editar(db: &BaseDeDatos, id: i64, m: &NuevaMeta) -> ScResult<()> {
                 m.moneda,
                 m.fecha_limite,
                 m.bolsillo,
-                m.ritmo
+                m.ritmo,
+                m.foto,
+                m.escena
             ],
         )
         .map_err(fallo)?
@@ -255,7 +274,8 @@ pub fn listar(conn: &Connection, rutas: &crate::paths::Rutas) -> ScResult<Vec<Me
     let mut st = conn
         .prepare(
             "SELECT g.id, g.title, g.story, g.target_minor, coalesce(p.balance_minor, 0), g.currency,
-                g.deadline_on, g.pocket_id, g.cadence, g.board_x, g.board_y, g.achieved_at
+                g.deadline_on, g.pocket_id, g.cadence, g.board_x, g.board_y, g.achieved_at,
+                g.photo, g.scene
              FROM goals g LEFT JOIN pockets p ON p.id = g.pocket_id
              WHERE g.archived = 0 ORDER BY g.achieved_at IS NOT NULL, g.id",
         )
@@ -278,6 +298,8 @@ pub fn listar(conn: &Connection, rutas: &crate::paths::Rutas) -> ScResult<Vec<Me
                 titulo: f.get(1)?,
                 historia: f.get(2)?,
                 tiene_imagen: false,
+                foto: f.get(12)?,
+                escena: f.get(13)?,
                 objetivo_minor: objetivo,
                 ahorrado_minor: ahorrado,
                 sin_tasa: false,
@@ -321,17 +343,15 @@ fn ruta_imagen(rutas: &crate::paths::Rutas, id: i64) -> std::path::PathBuf {
     rutas.datos.join("metas").join(format!("{id}"))
 }
 
-pub fn poner_imagen(
-    rutas: &crate::paths::Rutas,
-    id: i64,
-    origen: &std::path::Path,
-) -> ScResult<()> {
-    let bytes = crate::imagenes::leer_imagen(origen)?;
-    let destino = ruta_imagen(rutas, id);
-    if let Some(d) = destino.parent() {
-        std::fs::create_dir_all(d).map_err(|_| ScError::StorageFailure)?;
+/// Quita la imagen que solo vivía en este equipo: ahora la meta guarda la suya.
+///
+/// # Errors
+/// [`ScError::StorageFailure`] si no se pudo borrar.
+pub fn quitar_imagen(rutas: &crate::paths::Rutas, id: i64) -> ScResult<()> {
+    match std::fs::remove_file(ruta_imagen(rutas, id)) {
+        Err(e) if e.kind() != std::io::ErrorKind::NotFound => Err(ScError::StorageFailure),
+        _ => Ok(()),
     }
-    std::fs::write(destino, bytes).map_err(|_| ScError::StorageFailure)
 }
 
 pub fn imagen(rutas: &crate::paths::Rutas, id: i64) -> ScResult<Option<String>> {

@@ -1,6 +1,5 @@
 <script lang="ts">
   import Boton from '#lib/ui/Boton.svelte';
-  import { enPorciento } from '#lib/core/dinero.ts';
   import { estadoVistas } from '#lib/core/estadoVistas.svelte.ts';
   import { onDestroy } from 'svelte';
   import { textos, IDIOMAS, NOMBRE_DEL_IDIOMA } from '#lib/i18n/index.ts';
@@ -12,6 +11,7 @@
   import { Acciones, Recurso } from '#lib/core/recurso.svelte.ts';
   import { cambios } from '#lib/core/cambios.svelte.ts';
   import { minutos, hora } from '#lib/core/dia.ts';
+  import { enPorciento } from '#lib/core/dinero.ts';
   import EstadoCarga from '#lib/ui/EstadoCarga.svelte';
   import { tc } from '#lib/i18n/capital/index.ts';
   import MenuSelector from '#lib/ui/MenuSelector.svelte';

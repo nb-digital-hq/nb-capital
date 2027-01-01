@@ -92,7 +92,11 @@ const TEXTOS = [
   ['Aceite', 'Cooking oil', 'Óleo'],
   ['Huevos', 'Eggs', 'Ovos'],
   ['Tienda Barrio', 'Corner shop', 'Mercadinho'],
-  ['Mayorista', 'Wholesaler', 'Atacadista']
+  ['Mayorista', 'Wholesaler', 'Atacadista'],
+  ['Torta de zanahoria', 'Carrot cake', 'Bolo de cenoura'],
+  ['Galletas x 6', 'Cookies x 6', 'Biscoitos x 6'],
+  ['Café', 'Coffee', 'Café'],
+  ['Domicilio', 'Delivery', 'Entrega']
 ];
 const COLUMNAS = {
   accounts: ['name'],
@@ -112,11 +116,26 @@ const COLUMNAS = {
   split_expenses: ['description'],
   subscriptions: ['name'],
   products: ['name'],
-  price_observations: ['store']
+  price_observations: ['store'],
+  shop_products: ['name'],
+  shop_sale_items: ['name']
 };
 
-const traducido = (texto, codigo) =>
-  TEXTOS.find((fila) => fila[0] === texto)?.[IDIOMAS.indexOf(codigo)] ?? texto;
+/** Una venta se describe con sus artículos: «3 × Galletas x 6, 2 × Café». */
+export function traducido(texto, codigo) {
+  const n = IDIOMAS.indexOf(codigo);
+  const uno = (t) => TEXTOS.find((fila) => fila[0] === t)?.[n];
+  return (
+    uno(texto) ??
+    texto
+      .split(', ')
+      .map((parte) => {
+        const [, cuantos, que] = /^(\d+ × )?(.+)$/.exec(parte) ?? [null, '', parte];
+        return `${cuantos ?? ''}${uno(que) ?? que}`;
+      })
+      .join(', ')
+  );
+}
 
 const originales = new Map();
 

@@ -162,6 +162,21 @@ sustituye su versión. Las referencias viajan como identidades; una fila equival
 igual) adopta la identidad del par: si el contenido coincide no hay duplicado, y si difiere queda un conflicto.
 Los saldos de cuentas, bolsillos, deudas y El Cuaderno se proyectan una vez por registro aplicado.
 
+### Niveles del contrato
+
+El sobre es siempre la versión 1. Cada migración que añade tablas o columnas compartidas sube el nivel del contrato
+(`contrato` en `adaptadores-v1.json`, `CONTRATO` en `contrato.rs`), y cada tabla y columna declara desde qué nivel existe
+(`desde`). El teléfono dice el suyo en el campo `contrato` de la petición; si no lo dice, es el 1 (la 1.0.0).
+
+* A un par de un nivel anterior no se le envían las tablas ni las columnas que no conoce, y el cursor avanza igual.
+* Lo que ese par edita llega sin las columnas nuevas: se conserva el valor local, nunca se borra ni se rechaza.
+* Cuando los dos ya conocen un nivel mayor, el teléfono entrega lo pendiente en el nivel de antes y después vuelve a
+  leer desde el principio con `eco: true`, que incluye también lo que él mismo escribió: así recibe las tablas que se
+  saltó y las columnas nuevas de lo que ya tenía. Con la misma revisión solo pueden diferir esas columnas; un valor que
+  solo está en el teléfono se conserva y se le ofrece al PC.
+* `/v1/estado` responde solo `version`, porque el teléfono 1.0.0 exige ese único campo. Quien envía la cabecera
+  `X-Capital-Contrato` recibe además `contrato`; si no viene, el PC es del nivel 1.
+
 ## Conflictos y restauración
 
 `sincronizacion::servicio::resolver` conserva la versión de este equipo o aplica la del teléfono y publica una

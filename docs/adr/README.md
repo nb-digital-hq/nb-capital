@@ -23,5 +23,6 @@ Las decisiones aceptadas rigen el producto. Cambiar una decisión publicada exig
 | [015](015-hub-link.md) | Enlace local con NB Hub |
 | [016](016-desktop-modules.md) | Datos solo del escritorio |
 | [017](017-price-bridge.md) | Puente de precios con NB SelfCare (aceptado) |
+| [018](018-experiences.md) | Las experiencias: futuro, río, cierre y mostrador (aceptado) |
 
 [Plantilla](000-template.md).

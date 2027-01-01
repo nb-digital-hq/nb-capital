@@ -77,7 +77,7 @@ scripts/           Guardians, packaging, notices, provenance and real-app QA
 |---|---|
 | Nothing to install outside the application; no executable looked up in `PATH` | `check-plataforma` |
 | No Python interpreter, audio engine or model at runtime | `check-sin-python`, [ADR-002](docs/adr/002-no-python.md) |
-| Eleven spaces in four sidebar sections, plus Profile and Settings | [ADR-007](docs/adr/007-information-architecture.md) |
+| Fifteen spaces in five sidebar sections, plus Profile and Settings | [ADR-007](docs/adr/007-information-architecture.md) |
 | No error travels as a string | `check-error-contract` |
 | Bridge types are generated | `ts-rs` + `check-bindings` |
 | No component calls the bridge outside `#lib/core/ipc` | Biome `noRestrictedImports`, `check-puente` |

@@ -16,7 +16,7 @@ export const COMANDOS_QUE_CAMBIAN: ReadonlySet<string> = new Set([
   'perfil_bienvenida',
   'perfil_cambiar',
   'importar_confirmar',
-  'meta_imagen_poner',
+  'meta_imagen_quitar',
   'cotizaciones_actualizar',
   'tasas_actualizar',
   'copia_frecuencia',

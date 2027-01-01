@@ -72,5 +72,19 @@ export const COMANDOS_DE_DOMINIO_QUE_CAMBIAN: readonly string[] = [
   'mercado_borrar_precio',
   'puente_precios_fijar',
   'mercado_borrar_producto',
-  'tasa_fijar'
+  'tasa_fijar',
+  'futuro_guardar_decision',
+  'futuro_borrar_decision',
+  'futuro_guardar_supuestos',
+  'cierre_marcar_paso',
+  'cierre_cerrar',
+  'hallazgo_marcar_revisado',
+  'mostrador_guardar_negocio',
+  'mostrador_crear_articulo',
+  'mostrador_editar_articulo',
+  'mostrador_archivar_articulo',
+  'mostrador_registrar_entrada',
+  'mostrador_registrar_venta',
+  'mostrador_marcar_anulada',
+  'mostrador_cerrar_caja'
 ];

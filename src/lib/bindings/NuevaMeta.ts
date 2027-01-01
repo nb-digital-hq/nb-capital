@@ -4,4 +4,12 @@ export type NuevaMeta = { titulo: string, historia: string | null, objetivoMinor
 /**
  * `weekly` o `monthly`.
  */
-ritmo: string, };
+ritmo: string, 
+/**
+ * `data:` de una imagen pequeña, que se sincroniza con la meta.
+ */
+foto: string | null, 
+/**
+ * La ilustración que se pinta con el avance: una de [`ESCENAS`].
+ */
+escena: string | null, };

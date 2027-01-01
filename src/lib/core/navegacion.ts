@@ -59,11 +59,23 @@ export const SECCIONES: readonly Seccion[] = [
     ]
   },
   {
+    id: 'experiencias',
+    get etiqueta() {
+      return textos.nav.experiencias;
+    },
+    destinos: [
+      destino('futuro', '/futuro', 'futuro', 'futuro'),
+      destino('rio', '/rio', 'rio', 'rio'),
+      destino('cierre', '/cierre', 'cierre', 'cierre')
+    ]
+  },
+  {
     id: 'negocio',
     get etiqueta() {
       return textos.nav.negocio;
     },
     destinos: [
+      destino('mostrador', '/mostrador', 'mostrador', 'tienda'),
       destino('cuaderno', '/cuaderno', 'cuaderno', 'cuaderno'),
       destino('grupos', '/grupos', 'grupos', 'grupo')
     ]

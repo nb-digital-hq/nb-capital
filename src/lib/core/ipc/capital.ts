@@ -4,15 +4,19 @@ import type {
   Activo,
   Acuerdo,
   Amortizacion,
+  Articulo,
   Bolsillo,
+  Caja,
   Candidata,
   Categoria,
   Cdt,
+  Cierre,
   Cliente,
   CostoAvance,
   CostoCuotas,
   Crecimiento,
   Cuenta,
+  DecisionFutura,
   Deseo,
   Deuda,
   EstadoPuente,
@@ -22,7 +26,9 @@ import type {
   ImpactoAbono,
   ImpactoAbonoCapital,
   Inversion,
+  LugarDeRama,
   Meta,
+  Negocio,
   NuevaCategoria,
   NuevaCuenta,
   NuevaDeuda,
@@ -30,8 +36,10 @@ import type {
   NuevaMeta,
   NuevaOperacion,
   NuevaSuscripcion,
+  NuevaVenta,
   NuevoActivo,
   NuevoAcuerdo,
+  NuevoArticulo,
   NuevoBolsillo,
   NuevoCdt,
   NuevoCliente,
@@ -42,15 +50,20 @@ import type {
   NuevoPrecio,
   Pagina,
   Panel,
+  PartidaFuturo,
   Plan,
   PorCategoria,
   Producto,
   Regla,
+  ResumenDeVentas,
+  Rio,
   Sugerencia,
+  SupuestosFuturo,
   Suscripcion,
   Tarjeta,
   Tasa,
   Vencimiento,
+  Venta,
   Wrapped
 } from '#lib/bindings/index.ts';
 import { call } from './index';
@@ -537,6 +550,112 @@ export function tasaFijar(moneda: string, base: string, tasa: number): Promise<v
 
 export function convertir(monto: number, de: string, a: string): Promise<number | null> {
   return call<number | null>('convertir', { monto, de, a });
+}
+
+export function futuroPartida(): Promise<PartidaFuturo> {
+  return call<PartidaFuturo>('futuro_partida');
+}
+
+export function futuroDecisiones(): Promise<Array<DecisionFutura>> {
+  return call<Array<DecisionFutura>>('futuro_decisiones');
+}
+
+export function futuroGuardarDecision(decision: DecisionFutura): Promise<number> {
+  return call<number>('futuro_guardar_decision', { decision });
+}
+
+export function futuroBorrarDecision(id: number): Promise<void> {
+  return call<void>('futuro_borrar_decision', { id });
+}
+
+export function futuroGuardarSupuestos(supuestos: SupuestosFuturo): Promise<void> {
+  return call<void>('futuro_guardar_supuestos', { supuestos });
+}
+
+export function rio(ano: number): Promise<Rio> {
+  return call<Rio>('rio', { ano });
+}
+
+export function rioRama(clave: string, desde: string, hasta: string): Promise<Array<LugarDeRama>> {
+  return call<Array<LugarDeRama>>('rio_rama', { clave, desde, hasta });
+}
+
+export function cierreVer(mes: string | null): Promise<Cierre> {
+  return call<Cierre>('cierre_ver', { mes });
+}
+
+export function cierreMarcarPaso(mes: string, paso: string, hecho: boolean): Promise<void> {
+  return call<void>('cierre_marcar_paso', { mes, paso, hecho });
+}
+
+export function cierreCerrar(mes: string, cerrado: boolean): Promise<void> {
+  return call<void>('cierre_cerrar', { mes, cerrado });
+}
+
+export function hallazgoMarcarRevisado(huella: string): Promise<void> {
+  return call<void>('hallazgo_marcar_revisado', { huella });
+}
+
+export function mostradorNegocio(): Promise<Negocio | null> {
+  return call<Negocio | null>('mostrador_negocio');
+}
+
+export function mostradorGuardarNegocio(negocio: Negocio): Promise<void> {
+  return call<void>('mostrador_guardar_negocio', { negocio });
+}
+
+export function mostradorArticulos(): Promise<Array<Articulo>> {
+  return call<Array<Articulo>>('mostrador_articulos');
+}
+
+export function mostradorCrearArticulo(articulo: NuevoArticulo): Promise<number> {
+  return call<number>('mostrador_crear_articulo', { articulo });
+}
+
+export function mostradorEditarArticulo(id: number, articulo: NuevoArticulo): Promise<void> {
+  return call<void>('mostrador_editar_articulo', { id, articulo });
+}
+
+export function mostradorArchivarArticulo(id: number, archivar: boolean): Promise<void> {
+  return call<void>('mostrador_archivar_articulo', { id, archivar });
+}
+
+export function mostradorRegistrarEntrada(
+  articulo: number,
+  cantidad: number,
+  costo: number | null,
+  nota: string | null
+): Promise<void> {
+  return call<void>('mostrador_registrar_entrada', { articulo, cantidad, costo, nota });
+}
+
+export function mostradorRegistrarVenta(venta: NuevaVenta): Promise<number> {
+  return call<number>('mostrador_registrar_venta', { venta });
+}
+
+export function mostradorMarcarAnulada(id: number): Promise<void> {
+  return call<void>('mostrador_marcar_anulada', { id });
+}
+
+export function mostradorVentas(desde: string, hasta: string): Promise<Array<Venta>> {
+  return call<Array<Venta>>('mostrador_ventas', { desde, hasta });
+}
+
+export function mostradorResumen(desde: string, hasta: string): Promise<ResumenDeVentas> {
+  return call<ResumenDeVentas>('mostrador_resumen', { desde, hasta });
+}
+
+export function mostradorCaja(dia: string): Promise<Caja> {
+  return call<Caja>('mostrador_caja', { dia });
+}
+
+export function mostradorCerrarCaja(
+  dia: string,
+  base: number,
+  contado: number,
+  nota: string | null
+): Promise<void> {
+  return call<void>('mostrador_cerrar_caja', { dia, base, contado, nota });
 }
 
 export function panel(): Promise<Panel> {

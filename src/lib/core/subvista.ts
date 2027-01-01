@@ -28,6 +28,7 @@ export const SUBVISTAS = {
   metas: ['tablero', 'deseos'],
   inversiones: ['portafolio', 'activos'],
   suscripciones: ['radar', 'mercado'],
+  mostrador: ['vender', 'articulos', 'ventas', 'caja'],
   laboratorio: ['amortizacion', 'compuesto', 'abono', 'cdt', 'divisas'],
   perfil: ['dinero', 'categorias']
 } as const;
@@ -38,6 +39,7 @@ export const ALIAS_SUBVISTAS: Readonly<Record<keyof typeof SUBVISTAS, Record<str
   metas: { semaforo: 'deseos' },
   inversiones: { arriendos: 'activos' },
   suscripciones: { supermercado: 'mercado' },
+  mostrador: {},
   laboratorio: { monedas: 'divisas' },
   perfil: {}
 };

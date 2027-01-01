@@ -24,6 +24,17 @@ pub struct Peticion {
     /// Último elemento del diario del escritorio que el teléfono ya aplicó.
     pub cursor: u64,
     pub lote: Option<Lote>,
+    /// Nivel del contrato que conoce el teléfono; la 1.0.0 no lo dice, y es el 1.
+    #[serde(default = "primer_contrato")]
+    pub contrato: u32,
+    /// Al subir de nivel, el teléfono pide también lo que él mismo escribió: puede que aquí
+    /// tenga columnas que antes no conocía.
+    #[serde(default)]
+    pub eco: bool,
+}
+
+const fn primer_contrato() -> u32 {
+    1
 }
 
 #[derive(Debug, Clone, Copy, Serialize, PartialEq, Eq)]
@@ -103,7 +114,14 @@ pub fn atender(
         }
     }
     let cursor = if reiniciar { 0 } else { peticion.cursor };
-    let (cambios, hasta, mas) = pagina(conn, nodo, cursor, MAX_CAMBIOS)?;
+    let (cambios, hasta, mas) = pagina(
+        conn,
+        nodo,
+        cursor,
+        MAX_CAMBIOS,
+        peticion.contrato,
+        peticion.eco,
+    )?;
     let tx = transaccion_de_escritura(conn)?;
     tx.execute(
         "INSERT INTO sc_sync_pares (nodo, epoca, cursor, ultima) VALUES (?1, ?2, ?3, ?4)
@@ -151,7 +169,8 @@ fn marcar_conflicto(conn: &mut Connection, cambio: &Cambio) -> ScResult<()> {
     tx.commit().map_err(fallo)
 }
 
-/// Cambios del diario posteriores a `cursor` que no vinieron de `nodo`, con sus dependencias primero.
+/// Cambios del diario posteriores a `cursor` que no vinieron de `nodo` (o todos, con `eco`),
+/// con sus dependencias primero.
 ///
 /// # Errors
 /// Errores de almacenamiento canónicos.
@@ -160,6 +179,8 @@ pub fn pagina(
     nodo: &Identificador,
     cursor: u64,
     limite: usize,
+    contrato: u32,
+    eco: bool,
 ) -> ScResult<(Vec<Cambio>, u64, bool)> {
     let tx = lectura_coherente(conn)?;
     let cursor_sql = i64::try_from(cursor).map_err(|_| ScError::InvalidInput)?;
@@ -167,7 +188,7 @@ pub fn pagina(
         let mut st = tx
             .prepare(
                 "SELECT seq, registro FROM sc_sync_diario
-                 WHERE seq > ?1 AND (origen IS NULL OR origen <> ?2) ORDER BY seq LIMIT ?3",
+                 WHERE seq > ?1 AND (?4 OR origen IS NULL OR origen <> ?2) ORDER BY seq LIMIT ?3",
             )
             .map_err(fallo)?;
         let v = st
@@ -175,7 +196,8 @@ pub fn pagina(
                 params![
                     cursor_sql,
                     nodo.exponer(),
-                    i64::try_from(limite + 1).unwrap_or(i64::MAX)
+                    i64::try_from(limite + 1).unwrap_or(i64::MAX),
+                    eco
                 ],
                 |f| Ok((f.get(0)?, f.get(1)?)),
             )
@@ -196,22 +218,23 @@ pub fn pagina(
         emitir(
             &tx,
             &registro,
-            (cursor_sql, limite),
+            (cursor_sql, limite, contrato),
             &mut cambios,
             &mut emitidos,
             0,
         )?;
         hasta = u64::try_from(seq).map_err(|_| ScError::StorageFailure)?;
     }
-    let mas = mas || hasta < ultimo_seq(&tx, nodo)?;
+    let mas = mas || hasta < ultimo_seq(&tx, nodo, eco)?;
     Ok((cambios, hasta, mas))
 }
 
-fn ultimo_seq(tx: &rusqlite::Transaction<'_>, nodo: &Identificador) -> ScResult<u64> {
+fn ultimo_seq(tx: &rusqlite::Transaction<'_>, nodo: &Identificador, eco: bool) -> ScResult<u64> {
     let n: i64 = tx
         .query_row(
-            "SELECT coalesce(max(seq), 0) FROM sc_sync_diario WHERE origen IS NULL OR origen <> ?1",
-            [nodo.exponer()],
+            "SELECT coalesce(max(seq), 0) FROM sc_sync_diario
+             WHERE ?2 OR origen IS NULL OR origen <> ?1",
+            params![nodo.exponer(), eco],
             |f| f.get(0),
         )
         .map_err(fallo)?;
@@ -221,7 +244,7 @@ fn ultimo_seq(tx: &rusqlite::Transaction<'_>, nodo: &Identificador) -> ScResult<
 fn emitir(
     tx: &rusqlite::Transaction<'_>,
     registro: &str,
-    (cursor, limite): (i64, usize),
+    (cursor, limite, contrato): (i64, usize, u32),
     cambios: &mut Vec<Cambio>,
     emitidos: &mut HashSet<String>,
     profundidad: u8,
@@ -237,7 +260,10 @@ fn emitir(
         )
         .map_err(fallo)?;
     let t = dominio::por_tabla(&tabla).ok_or(ScError::StorageFailure)?;
-    let datos = if eliminado {
+    if t.desde > contrato {
+        return Ok(());
+    }
+    let mut datos = if eliminado {
         None
     } else {
         dominio::leer(tx, t, &clave)?
@@ -256,10 +282,20 @@ fn emitir(
                     .optional()
                     .map_err(fallo)?;
                 if pendiente.is_none_or(|s| s > cursor) && dominio::por_tabla(destino).is_some() {
-                    emitir(tx, r, (cursor, limite), cambios, emitidos, profundidad + 1)?;
+                    emitir(
+                        tx,
+                        r,
+                        (cursor, limite, contrato),
+                        cambios,
+                        emitidos,
+                        profundidad + 1,
+                    )?;
                 }
             }
         }
+    }
+    if let Some(d) = &mut datos {
+        dominio::recortar(t, contrato, d);
     }
     let revision: i64 = tx
         .query_row(

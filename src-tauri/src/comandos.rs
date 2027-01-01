@@ -840,29 +840,13 @@ pub async fn ticket_elegir(
     .map_err(|_| ScError::Internal)?
 }
 
-/// Pone la imagen de una meta del tablero. `false` si se canceló.
+/// Quita la imagen de una meta guardada solo en este equipo, ya pasada a la meta.
 #[tauri::command]
-pub async fn meta_imagen_poner(
-    app: AppHandle,
-    estado: tauri::State<'_, Estado>,
-    titulo: String,
-    id: i64,
-) -> ScResult<bool> {
-    let Some(ruta) = elegir_archivo(
-        &app,
-        titulo,
-        ("JPEG, PNG, WebP", &["jpg", "jpeg", "png", "webp"]),
-    )
-    .await?
-    else {
-        return Ok(false);
-    };
+pub async fn meta_imagen_quitar(estado: tauri::State<'_, Estado>, id: i64) -> ScResult<()> {
     let rutas = estado.rutas.clone();
-    tauri::async_runtime::spawn_blocking(move || {
-        crate::metas::poner_imagen(&rutas, id, &ruta).map(|()| true)
-    })
-    .await
-    .map_err(|_| ScError::Internal)?
+    tauri::async_runtime::spawn_blocking(move || crate::metas::quitar_imagen(&rutas, id))
+        .await
+        .map_err(|_| ScError::Internal)?
 }
 
 #[tauri::command]

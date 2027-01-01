@@ -329,29 +329,47 @@ pub fn hallazgos(conn: &Connection) -> ScResult<Vec<Hallazgo>> {
     // Duplicados: mismo monto, comercio y cuenta en ≤ 3 días.
     let mut st = conn
         .prepare(
-            "SELECT a.id, b.id, coalesce(a.merchant, a.description), a.amount_minor, a.currency, b.occurred_on
+            "SELECT a.id, b.id, coalesce(a.merchant, a.description), a.amount_minor, a.currency, b.occurred_on,
+                a.occurred_on, coalesce(b.merchant, b.description)
              FROM transactions a JOIN transactions b
                ON b.id > a.id AND b.account_id = a.account_id AND b.amount_minor = a.amount_minor
               AND b.kind = 'expense' AND a.kind = 'expense'
               AND lower(coalesce(b.merchant, b.description)) = lower(coalesce(a.merchant, a.description))
               AND julianday(b.occurred_on) - julianday(a.occurred_on) BETWEEN 0 AND 3
-             WHERE a.occurred_on >= ?1 ORDER BY b.occurred_on DESC LIMIT 10",
+             WHERE a.occurred_on >= ?1 ORDER BY b.occurred_on DESC LIMIT 200",
         )
         .map_err(fallo)?;
     let dups = st
         .query_map([&hace90], |f| {
-            Ok(Hallazgo::Duplicado {
+            let (monto_minor, moneda, fecha): (i64, String, String) =
+                (f.get(3)?, f.get(4)?, f.get(5)?);
+            let huella = crate::cierre::huella_repetido(
+                &f.get::<_, String>(7)?,
+                monto_minor,
+                &moneda,
+                &f.get::<_, String>(6)?,
+                &fecha,
+            );
+            let hallazgo = Hallazgo::Duplicado {
                 movimientos: vec![f.get(0)?, f.get(1)?],
                 comercio: f.get(2)?,
-                monto_minor: f.get(3)?,
-                moneda: f.get(4)?,
-                fecha: f.get(5)?,
-            })
+                monto_minor,
+                moneda,
+                fecha,
+            };
+            Ok((huella, hallazgo))
         })
+        .map_err(fallo)?
+        .collect::<Result<Vec<_>, _>>()
         .map_err(fallo)?;
-    for x in dups {
-        v.push(x.map_err(fallo)?);
-    }
+    // Los que la persona ya dio por buenos en el cierre del mes no vuelven a salir.
+    let vistos = crate::cierre::revisados(conn)?;
+    v.extend(
+        dups.into_iter()
+            .filter(|(huella, _)| !vistos.contains(huella))
+            .map(|(_, h)| h)
+            .take(10),
+    );
 
     for (categoria, bp) in inflacion_por_categoria(conn)? {
         if bp >= 1_000 {

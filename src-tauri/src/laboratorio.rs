@@ -267,6 +267,49 @@ pub fn convertir(conn: &Connection, monto_minor: i64, de: &str, a: &str) -> ScRe
     Ok(tasa_entre(conn, de, a)?.map(|t| (monto_minor as f64 * t).round() as i64))
 }
 
+/// Convierte a la moneda del perfil y recuerda las que no se pudieron convertir.
+pub struct Cambio<'a> {
+    conn: &'a Connection,
+    base: String,
+    tasas: std::collections::BTreeMap<String, Option<f64>>,
+}
+
+impl<'a> Cambio<'a> {
+    #[must_use]
+    pub fn nuevo(conn: &'a Connection, base: String) -> Self {
+        Self {
+            conn,
+            base,
+            tasas: std::collections::BTreeMap::new(),
+        }
+    }
+
+    /// Lo que vale en la moneda del perfil; cero si falta la tasa, y queda anotada.
+    ///
+    /// # Errors
+    /// Si falla la base.
+    pub fn a_base(&mut self, monto: i64, moneda: &str) -> ScResult<i64> {
+        if moneda == self.base {
+            return Ok(monto);
+        }
+        if !self.tasas.contains_key(moneda) {
+            let t = tasa_entre(self.conn, moneda, &self.base)?;
+            self.tasas.insert(moneda.to_owned(), t);
+        }
+        let tasa = self.tasas.get(moneda).copied().flatten();
+        Ok(tasa.map_or(0, |t| (monto as f64 * t).round() as i64))
+    }
+
+    /// Las monedas que no se pudieron convertir.
+    #[must_use]
+    pub fn sin_tasa(self) -> Vec<String> {
+        self.tasas
+            .into_iter()
+            .filter_map(|(m, t)| t.is_none().then_some(m))
+            .collect()
+    }
+}
+
 /// Pide las tasas públicas del día para la moneda principal (con consentimiento).
 pub fn actualizar_tasas(db: &BaseDeDatos, red: &crate::net::Red) -> ScResult<u32> {
     let base = {

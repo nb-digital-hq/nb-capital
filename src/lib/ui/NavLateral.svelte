@@ -106,7 +106,7 @@
     display: flex;
     flex: 1 1 auto;
     flex-direction: column;
-    gap: clamp(var(--ns-espacio-1), 0.9cqh, var(--ns-espacio-3));
+    gap: clamp(0.125rem, 0.7cqh, var(--ns-espacio-3));
     min-height: 0;
     overflow-y: auto;
     scrollbar-width: none;
@@ -132,7 +132,7 @@
     place-items: center;
     padding-bottom: clamp(0rem, 0.8cqh, var(--ns-espacio-2));
 
-    --logo-tamano: clamp(2.25rem, 7cqh, 4.5rem);
+    --logo-tamano: clamp(2.25rem, 6cqh, 4.5rem);
   }
 
   .rotulo {
@@ -148,7 +148,7 @@
   ul {
     display: flex;
     flex-direction: column;
-    gap: clamp(0rem, 0.4cqh, var(--ns-espacio-1));
+    gap: clamp(0rem, 0.2cqh, var(--ns-espacio-1));
     margin: 0;
     padding: 0;
     list-style: none;
@@ -173,7 +173,7 @@
     align-items: center;
     gap: var(--ns-espacio-3);
     width: 100%;
-    min-height: clamp(1.75rem, 4.2cqh, 2.75rem);
+    min-height: clamp(1.5rem, 3.6cqh, 2.75rem);
     padding: 0 var(--ns-espacio-3);
     border: none;
     border-radius: var(--nb-radio-nav);
@@ -216,15 +216,11 @@
     line-height: 1.2;
   }
 
-  /*
-   * El pie mide lo mismo que la barra de reproducción y su raya está a la misma
-   * altura que el borde de ella: la ventana se lee como un solo marco.
-   */
   .pie-colapso {
     display: flex;
     align-items: center;
     gap: var(--ns-espacio-1);
-    height: var(--ns-alto-reproductor);
+    height: clamp(3rem, 7cqh, 4.5rem);
     margin: 0 calc(-1 * var(--ns-espacio-3));
     padding: 0 var(--ns-espacio-3);
     border-top: 1px solid var(--m3c-outline-variant);
@@ -288,7 +284,7 @@
       position: relative;
       justify-content: center;
       width: 2.75rem;
-      min-height: clamp(1.75rem, 4.2cqh, 2.75rem);
+      min-height: clamp(1.5rem, 3.6cqh, 2.75rem);
       padding: 0;
       border-radius: var(--nb-radio-nav);
       margin: 0 auto;

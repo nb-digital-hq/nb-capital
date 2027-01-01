@@ -1263,6 +1263,23 @@ fn autenticar_par(
     gestor.autenticar(&nodo, token)?;
     Ok(nodo)
 }
+/// La 1.0.0 del teléfono exige una respuesta de un solo campo: el nivel del contrato se
+/// dice únicamente a quien lo pregunta.
+fn datos_del_estado(pregunta_el_nivel: bool) -> serde_json::Value {
+    use crate::sincronizacion::contrato::{CONTRATO, VERSION};
+    if pregunta_el_nivel {
+        serde_json::json!({ "version": VERSION, "contrato": CONTRATO })
+    } else {
+        serde_json::json!({ "version": VERSION })
+    }
+}
+#[cfg(test)]
+#[test]
+fn el_estado_del_enlace_sigue_siendo_de_un_campo_para_la_1_0() {
+    let campos = |v: serde_json::Value| v.as_object().map(serde_json::Map::len);
+    assert_eq!(campos(datos_del_estado(false)), Some(1));
+    assert_eq!(campos(datos_del_estado(true)), Some(2));
+}
 async fn estado_del_enlace(
     axum::extract::State(gestor): axum::extract::State<
         std::sync::Arc<crate::sincronizacion::pares::GestorDePares>,
@@ -1271,10 +1288,10 @@ async fn estado_del_enlace(
 ) -> axum::response::Response {
     use axum::response::IntoResponse as _;
     match autenticar_par(&gestor, &cabeceras) {
-        Ok(_) => {
-            axum::Json(serde_json::json!({"version": crate::sincronizacion::contrato::VERSION}))
-                .into_response()
-        }
+        Ok(_) => axum::Json(datos_del_estado(
+            cabeceras.contains_key("x-capital-contrato"),
+        ))
+        .into_response(),
         Err(error) => error_del_enlace(error),
     }
 }

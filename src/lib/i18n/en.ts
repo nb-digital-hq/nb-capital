@@ -28,6 +28,7 @@ export const en = {
     metas: 'Goals and wishes',
     deudas: 'Debts',
     inversiones: 'Investments and assets',
+    mostrador: 'The Counter',
     cuaderno: 'The Notebook',
     grupos: 'Shared expenses',
     suscripciones: 'Subscriptions & groceries',
@@ -37,6 +38,10 @@ export const en = {
     ajustes: 'Settings',
     tuDinero: 'Your money',
     planea: 'Plan',
+    experiencias: 'Experiences',
+    futuro: 'Your future',
+    rio: 'The money river',
+    cierre: 'Month close',
     negocio: 'Business and people',
     herramientas: 'Tools',
     pantallaCompleta: 'Full screen',
@@ -45,6 +50,8 @@ export const en = {
     expandirLateral: 'Expand sidebar'
   },
   ui: {
+    ocultarMontos: 'Hide amounts',
+    mostrarMontos: 'Show amounts',
     buscarMovimientos: 'Search transactions',
     dictadoHub: 'Draft dictated from NB Hub: review it before saving.',
     hayVencimientos: 'You have charges or due dates coming up.',

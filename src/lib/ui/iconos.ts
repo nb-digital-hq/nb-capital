@@ -57,6 +57,12 @@ export const ICONOS = {
     '<path d="M8.5 6.5h12M8.5 12h12M8.5 17.5h12"/><path d="M3.5 6.5h1.25M3.5 12h1.25M3.5 17.5h1.25"/>',
   marcador: '<path d="M6.5 3.5h11v17l-5.5-4.5-5.5 4.5z"/>',
   mas: '<path d="M12 3.5v17M3.5 12h17"/>',
+  repetidos:
+    '<rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 8.5v-3a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/>',
+  ojo: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.75"/>',
+  ojoCerrado:
+    '<path d="M9.6 5.8A9 9 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a16 16 0 0 1-2.7 3.4M6.3 7.4A15.6 15.6 0 0 0 2.5 12S6 18.5 12 18.5a9.3 9.3 0 0 0 4.2-1M3.5 3.5l17 17"/>',
+  menos: '<path d="M3.5 12h17"/>',
   masHorizontal:
     '<circle cx="12" cy="12" r="1.5"/><circle cx="5" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',
   menu: '<path d="M3.5 7h17M3.5 12h17M3.5 17h17"/>',
@@ -140,7 +146,22 @@ export const ICONOS = {
   moneda:
     '<circle cx="12" cy="12" r="8.5"/><path d="M14.75 8.75c-.5-.75-1.5-1.25-2.75-1.25-1.5 0-2.75.75-2.75 2s1.25 1.75 2.75 2 2.75.75 2.75 2-1.25 2-2.75 2c-1.25 0-2.25-.5-2.75-1.25M12 5.5v2M12 16.5v2"/>',
   recibo:
-    '<path d="M5.5 3.5h13v17l-2.25-1.5-2.25 1.5-2-1.5-2 1.5-2.25-1.5-2.25 1.5z"/><path d="M8.5 8h7M8.5 11.5h7M8.5 15h4"/>'
+    '<path d="M5.5 3.5h13v17l-2.25-1.5-2.25 1.5-2-1.5-2 1.5-2.25-1.5-2.25 1.5z"/><path d="M8.5 8h7M8.5 11.5h7M8.5 15h4"/>',
+  // Los de las experiencias.
+  futuro:
+    '<path d="M3.5 17.5 8 13l3.25 2.5"/><path d="m13.5 13.25 1.25-1.25M16.5 10.25 17.75 9"/><circle cx="19.75" cy="6.5" r="1.25"/>',
+  pausar: '<path d="M8 5v14M16 5v14"/>',
+  reproducir: '<path d="M7 4.5v15l12-7.5z"/>',
+  rio: '<path d="M3.5 8.5c6 0 6-4 17-4M3.5 12h17M3.5 15.5c6 0 6 4 17 4"/>',
+  cierre:
+    '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v3.5M16 3v3.5"/><path d="m9 15 2.25 2.25L15.5 13"/>',
+  tienda:
+    '<path d="M4.5 11v8A1.5 1.5 0 0 0 6 20.5h12a1.5 1.5 0 0 0 1.5-1.5v-8"/><path d="M5 3.5h14l1.5 4.75a2.85 2.85 0 0 1-5.67.35 2.85 2.85 0 0 1-5.66 0 2.85 2.85 0 0 1-5.67-.35z"/><path d="M9.75 20.5v-5.25h4.5v5.25"/>',
+  bebe: '<circle cx="12" cy="12.5" r="8"/><path d="M12 4.5c-.25 2.25 2.5 2.5 2.75.5"/><path d="M9 12h.01M15 12h.01"/><path d="M9.5 15.5a3.6 3.6 0 0 0 5 0"/>',
+  avion:
+    '<path d="M12 3c1 0 1.5 1.25 1.5 2.75V9.5l7 4v2l-7-2v4l2 1.5V21L12 20l-3.5 1v-2l2-1.5v-4l-7 2v-2l7-4V5.75C10.5 4.25 11 3 12 3z"/>',
+  tijeras:
+    '<circle cx="6.5" cy="6.5" r="3"/><circle cx="6.5" cy="17.5" r="3"/><path d="M9 8.25 20 17.5M9 15.75 20 6.5"/>'
 } as const;
 
 /** El icono guardado en una categoría o un bolsillo; si esta versión no lo conoce, otro. */

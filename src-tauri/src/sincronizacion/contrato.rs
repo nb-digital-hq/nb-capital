@@ -5,6 +5,9 @@ use serde_json::{Map, Value};
 use std::collections::HashSet;
 
 pub const VERSION: u32 = 1;
+/// Nivel del contrato que conoce este equipo: sube cuando se añaden tablas o columnas. El
+/// sobre no cambia, y a un par de un nivel anterior no se le manda lo que no conoce.
+pub const CONTRATO: u32 = 2;
 pub const MAX_CAMBIOS: usize = 200;
 pub const MAX_REGISTRO_BYTES: usize = 64 * 1024;
 pub const MAX_REVISION: u64 = 9_007_199_254_740_991;
@@ -80,6 +83,16 @@ pub enum Entidad {
     Producto,
     Precio,
     Tasa,
+    DecisionFutura,
+    SupuestosFuturo,
+    CierreMes,
+    AvisoRevisado,
+    Negocio,
+    Articulo,
+    EntradaMercancia,
+    Venta,
+    ArticuloVendido,
+    CajaDia,
 }
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]

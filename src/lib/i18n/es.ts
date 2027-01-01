@@ -28,6 +28,7 @@ export const es = {
     metas: 'Metas y deseos',
     deudas: 'Deudas',
     inversiones: 'Inversiones y activos',
+    mostrador: 'El Mostrador',
     cuaderno: 'El Cuaderno',
     grupos: 'Gastos compartidos',
     suscripciones: 'Suscripciones y mercado',
@@ -37,6 +38,10 @@ export const es = {
     ajustes: 'Ajustes',
     tuDinero: 'Tu dinero',
     planea: 'Planea',
+    experiencias: 'Experiencias',
+    futuro: 'Tu futuro',
+    rio: 'El río del dinero',
+    cierre: 'El cierre del mes',
     negocio: 'Negocio y gente',
     herramientas: 'Herramientas',
     pantallaCompleta: 'Pantalla completa',
@@ -45,6 +50,8 @@ export const es = {
     expandirLateral: 'Expandir barra lateral'
   },
   ui: {
+    ocultarMontos: 'Ocultar los montos',
+    mostrarMontos: 'Mostrar los montos',
     buscarMovimientos: 'Buscar movimientos',
     dictadoHub: 'Borrador dictado desde NB Hub: revísalo antes de guardarlo.',
     hayVencimientos: 'Tienes cobros o vencimientos en los próximos días.',

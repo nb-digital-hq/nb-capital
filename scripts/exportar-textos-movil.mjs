@@ -29,7 +29,7 @@ function objetoDe(fuente) {
   fuente.forEachChild((n) => {
     if (!ts.isVariableStatement(n)) return;
     for (const d of n.declarationList.declarations) {
-      if (/Capital$/.test(d.name.getText()) && d.initializer) o = pelar(d.initializer);
+      if (/(Capital|Experiencias)$/.test(d.name.getText()) && d.initializer) o = pelar(d.initializer);
     }
   });
   return o;
@@ -50,17 +50,33 @@ function dart(n) {
   if (ts.isConditionalExpression(n))
     return `${dart(n.condition)} ? ${dart(n.whenTrue)} : ${dart(n.whenFalse)}`;
   if (ts.isBinaryExpression(n)) {
-    const op = n.operatorToken.getText().replace('===', '==').replace('!==', '!=');
+    const op = n.operatorToken.getText().replace('!==', '!=').replace('===', '==').replace(/^\/$/, '~/');
     return `${dart(n.left)} ${op} ${dart(n.right)}`;
   }
+  // En Dart la división entera ya redondea hacia abajo.
+  if (ts.isCallExpression(n) && n.expression.getText() === 'Math.floor') return dart(n.arguments[0]);
   if (ts.isCallExpression(n) && n.expression.getText() === 'pl')
     return `_pl(${n.arguments.map(dart).join(', ')})`;
   throw new Error(`No sé llevar a Dart: ${n.getText()}`);
 }
 
 const TIPOS = { number: 'int', string: 'String' };
-const parametros = (f) =>
-  f.parameters.map((p) => `${TIPOS[p.type.getText()] ?? 'Object'} ${p.name.getText()}`).join(', ');
+// Los catálogos de los otros idiomas pueden dejar los tipos al español, que va primero.
+const tiposDe = new Map();
+function parametros(f, ruta) {
+  const clave = ruta.join('.');
+  const tipos = f.parameters.map((p, i) => {
+    const tipo = p.type ? (TIPOS[p.type.getText()] ?? 'Object') : tiposDe.get(clave)?.[i];
+    if (!tipo) throw new Error(`Falta el tipo de ${p.name.getText()} en ${clave}`);
+    return tipo;
+  });
+  // Un idioma puede no usar todos los datos, pero la función es la misma en los tres.
+  const de = tiposDe.get(clave) ?? tipos;
+  tiposDe.set(clave, de);
+  return de
+    .map((tipo, i) => `${tipo} ${f.parameters[i]?.name.getText() ?? `_${i}`}`)
+    .join(', ');
+}
 
 /** Un objeto donde todo es texto se consulta por clave: los tipos de cuenta, las monedas… */
 const esMapa = (o) => o.properties.every((p) => ts.isStringLiteralLike(p.initializer));
@@ -83,7 +99,10 @@ function valor(n, ruta) {
       nombre: campo(nombreDe(p.name)),
       ...valor(p.initializer, [...ruta, nombreDe(p.name)])
     }));
-    const forma = hijos.map((h) => `${h.tipo} ${h.nombre}`).join(';');
+    // Los nombres de los parámetros pueden cambiar de un idioma a otro; los tipos, no.
+    const forma = hijos
+      .map((h) => `${h.tipo.replace(/(int|String|Object) \w+/g, '$1')} ${h.nombre}`)
+      .join(';');
     if (!clases.has(clase)) clases.set(clase, { hijos, forma });
     else if (clases.get(clase).forma !== forma) throw new Error(`${clase} cambia entre idiomas`);
     return {
@@ -93,22 +112,23 @@ function valor(n, ruta) {
   }
   if (ts.isArrowFunction(n))
     return {
-      tipo: `String Function(${parametros(n)})`,
-      texto: `(${parametros(n)}) => ${dart(n.body)}`
+      tipo: `String Function(${parametros(n, ruta)})`,
+      texto: `(${parametros(n, ruta)}) => ${dart(n.body)}`
     };
   return { tipo: ts.isArrayLiteralExpression(n) ? 'List<String>' : 'String', texto: dart(n) };
 }
 
-const cuerpos = IDIOMAS.map((idioma) => {
-  const ruta = join(raiz, 'src', 'lib', 'i18n', 'capital', `${idioma}.ts`);
+const cuerpos = ['capital', 'experiencias'].flatMap((catalogo) => IDIOMAS.map((idioma) => {
+  const ruta = join(raiz, 'src', 'lib', 'i18n', catalogo, `${idioma}.ts`);
   const fuente = ts.createSourceFile(
     ruta,
     readFileSync(ruta, 'utf8'),
     ts.ScriptTarget.Latest,
     true
   );
-  return `final TextosCapital textos${mayus(idioma)} = ${valor(objetoDe(fuente), ['capital']).texto};`;
-});
+  const variable = `${catalogo === 'capital' ? 'textos' : catalogo}${mayus(idioma)}`;
+  return `final Textos${mayus(catalogo)} ${variable} = ${valor(objetoDe(fuente), [catalogo]).texto};`;
+}));
 const declaraciones = [...clases].map(
   ([clase, { hijos }]) => `class ${clase} {
   const ${clase}({${hijos.map((h) => `required this.${h.nombre}`).join(', ')}});

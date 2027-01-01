@@ -9,7 +9,7 @@ try {
   const resultado = await i.evaluar(`(async()=>{
   const pausa=ms=>new Promise(r=>setTimeout(r,ms));
   const cuadros=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
-  const rutas=['/movimientos','/cuentas','/bolsillos','/metas','/deudas','/inversiones','/cuaderno','/grupos','/suscripciones','/laboratorio','/perfil','/ajustes','/'];
+  const rutas=['/movimientos','/cuentas','/bolsillos','/metas','/deudas','/inversiones','/futuro','/rio','/cierre','/mostrador','/cuaderno','/grupos','/suscripciones','/laboratorio','/perfil','/ajustes','/'];
   const navegacion=[];
   for(let vuelta=0;vuelta<3;vuelta++)for(const ruta of rutas){
    const inicio=performance.now();document.querySelector('nav a[href="'+ruta+'"]').click();
@@ -28,7 +28,7 @@ try {
   }
   return {navegacion,busqueda};
  })()`);
-  assert.equal(resultado.navegacion.length, 39);
+  assert.equal(resultado.navegacion.length, 17 * 3);
   const percentil = (valores, p) => {
     const ordenados = [...valores].sort((a, b) => a - b);
     return Number(ordenados[Math.ceil(p * ordenados.length) - 1].toFixed(1));
@@ -36,7 +36,7 @@ try {
   const resumen = {
     entorno: 'Linux, webview de desarrollo embebido, datos sintéticos pequeños, caché caliente',
     navegacion: {
-      muestras: 39,
+      muestras: resultado.navegacion.length,
       p50ms: percentil(
         resultado.navegacion.map((v) => v.ms),
         0.5

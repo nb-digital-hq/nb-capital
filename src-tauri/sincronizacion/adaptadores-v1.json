@@ -1,5 +1,6 @@
 {
   "version": 1,
+  "contrato": 2,
   "tablas": [
     {
       "tabla": "user_profiles",
@@ -11,27 +12,32 @@
         {
           "nombre": "name",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "base_currency",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "country_code",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "payday_days_json",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "emergency_months_goal",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         }
       ],
       "referencias": {},
@@ -40,7 +46,8 @@
           "columnas": [],
           "excepto": {}
         }
-      ]
+      ],
+      "desde": 1
     },
     {
       "tabla": "accounts",
@@ -52,72 +59,86 @@
         {
           "nombre": "name",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "kind",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "institution",
           "tipo": "texto",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         },
         {
           "nombre": "currency",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "opening_balance_minor",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "credit_limit_minor",
           "tipo": "entero",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         },
         {
           "nombre": "statement_day",
           "tipo": "entero",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         },
         {
           "nombre": "due_day",
           "tipo": "entero",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         },
         {
           "nombre": "annual_rate_bp",
           "tipo": "entero",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         },
         {
           "nombre": "handling_fee_minor",
           "tipo": "entero",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         },
         {
           "nombre": "last_four",
           "tipo": "texto",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         },
         {
           "nombre": "include_in_net_worth",
           "tipo": "booleano",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "archived",
           "tipo": "booleano",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "sort_order",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         }
       ],
       "referencias": {},
@@ -130,7 +151,8 @@
           ],
           "excepto": {}
         }
-      ]
+      ],
+      "desde": 1
     },
     {
       "tabla": "categories",
@@ -142,27 +164,32 @@
         {
           "nombre": "name",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "kind",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "icon",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "system_key",
           "tipo": "texto",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         },
         {
           "nombre": "archived",
           "tipo": "booleano",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         }
       ],
       "referencias": {},
@@ -180,7 +207,8 @@
           ],
           "excepto": {}
         }
-      ]
+      ],
+      "desde": 1
     },
     {
       "tabla": "pockets",
@@ -192,37 +220,44 @@
         {
           "nombre": "name",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "kind",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "monthly_target_minor",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "icon",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "rollover",
           "tipo": "booleano",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "archived",
           "tipo": "booleano",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "sort_order",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         }
       ],
       "referencias": {},
@@ -233,7 +268,8 @@
           ],
           "excepto": {}
         }
-      ]
+      ],
+      "desde": 1
     },
     {
       "tabla": "payroll_rules",
@@ -245,28 +281,33 @@
         {
           "nombre": "pocket_id",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "mode",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "value",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "sort_order",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         }
       ],
       "referencias": {
         "pocket_id": "pockets"
       },
-      "natural": []
+      "natural": [],
+      "desde": 1
     },
     {
       "tabla": "transactions",
@@ -278,87 +319,104 @@
         {
           "nombre": "account_id",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "kind",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "amount_minor",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "currency",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "occurred_on",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "description",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "merchant",
           "tipo": "texto",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         },
         {
           "nombre": "category_id",
           "tipo": "entero",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         },
         {
           "nombre": "pocket_id",
           "tipo": "entero",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         },
         {
           "nombre": "counter_account_id",
           "tipo": "entero",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         },
         {
           "nombre": "transfer_group",
           "tipo": "texto",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         },
         {
           "nombre": "installments",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "source",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "fingerprint",
           "tipo": "texto",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         },
         {
           "nombre": "tax_document_id",
           "tipo": "texto",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         },
         {
           "nombre": "notes",
           "tipo": "texto",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         },
         {
           "nombre": "pending",
           "tipo": "booleano",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         }
       ],
       "referencias": {
@@ -377,7 +435,8 @@
             "fingerprint"
           ]
         }
-      ]
+      ],
+      "desde": 1
     },
     {
       "tabla": "pocket_movements",
@@ -389,39 +448,46 @@
         {
           "nombre": "pocket_id",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "amount_minor",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "occurred_on",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "reason",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "transaction_id",
           "tipo": "entero",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         },
         {
           "nombre": "note",
           "tipo": "texto",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         }
       ],
       "referencias": {
         "pocket_id": "pockets",
         "transaction_id": "transactions"
       },
-      "natural": []
+      "natural": [],
+      "desde": 1
     },
     {
       "tabla": "goals",
@@ -433,53 +499,75 @@
         {
           "nombre": "title",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "story",
           "tipo": "texto",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         },
         {
           "nombre": "target_minor",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "currency",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "deadline_on",
           "tipo": "texto",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         },
         {
           "nombre": "pocket_id",
           "tipo": "entero",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         },
         {
           "nombre": "cadence",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "achieved_at",
           "tipo": "texto",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         },
         {
           "nombre": "archived",
           "tipo": "booleano",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
+        },
+        {
+          "nombre": "photo",
+          "tipo": "texto",
+          "nulo": true,
+          "desde": 2
+        },
+        {
+          "nombre": "scene",
+          "tipo": "texto",
+          "nulo": true,
+          "desde": 2
         }
       ],
       "referencias": {
         "pocket_id": "pockets"
       },
-      "natural": []
+      "natural": [],
+      "desde": 1
     },
     {
       "tabla": "goal_milestones",
@@ -491,33 +579,39 @@
         {
           "nombre": "goal_id",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "title",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "amount_minor",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "due_on",
           "tipo": "texto",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         },
         {
           "nombre": "done_at",
           "tipo": "texto",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         }
       ],
       "referencias": {
         "goal_id": "goals"
       },
-      "natural": []
+      "natural": [],
+      "desde": 1
     },
     {
       "tabla": "wishes",
@@ -529,53 +623,63 @@
         {
           "nombre": "title",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "price_minor",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "currency",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "priority",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "need_level",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "pocket_id",
           "tipo": "entero",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         },
         {
           "nombre": "wanted_by",
           "tipo": "texto",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         },
         {
           "nombre": "bought_at",
           "tipo": "texto",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         },
         {
           "nombre": "discarded_at",
           "tipo": "texto",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         }
       ],
       "referencias": {
         "pocket_id": "pockets"
       },
-      "natural": []
+      "natural": [],
+      "desde": 1
     },
     {
       "tabla": "debts",
@@ -587,73 +691,87 @@
         {
           "nombre": "name",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "lender",
           "tipo": "texto",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         },
         {
           "nombre": "kind",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "principal_minor",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "balance_minor",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "currency",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "annual_rate_bp",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "min_payment_minor",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "due_day",
           "tipo": "entero",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         },
         {
           "nombre": "term_months",
           "tipo": "entero",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         },
         {
           "nombre": "started_on",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "account_id",
           "tipo": "entero",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         },
         {
           "nombre": "closed_at",
           "tipo": "texto",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         }
       ],
       "referencias": {
         "account_id": "accounts"
       },
-      "natural": []
+      "natural": [],
+      "desde": 1
     },
     {
       "tabla": "debt_payments",
@@ -665,39 +783,46 @@
         {
           "nombre": "debt_id",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "amount_minor",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "extra_minor",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "interest_minor",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "paid_on",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "transaction_id",
           "tipo": "entero",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         }
       ],
       "referencias": {
         "debt_id": "debts",
         "transaction_id": "transactions"
       },
-      "natural": []
+      "natural": [],
+      "desde": 1
     },
     {
       "tabla": "term_deposits",
@@ -709,51 +834,61 @@
         {
           "nombre": "institution",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "principal_minor",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "currency",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "annual_rate_bp",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "term_days",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "withholding_bp",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "opened_on",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "auto_renew",
           "tipo": "booleano",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "closed_at",
           "tipo": "texto",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         }
       ],
       "referencias": {},
-      "natural": []
+      "natural": [],
+      "desde": 1
     },
     {
       "tabla": "investments",
@@ -765,42 +900,50 @@
         {
           "nombre": "symbol",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "name",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "kind",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "currency",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "last_price_at",
           "tipo": "texto",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         },
         {
           "nombre": "quote_online",
           "tipo": "booleano",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "archived",
           "tipo": "booleano",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "last_price_e8",
           "tipo": "entero",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         }
       ],
       "referencias": {},
@@ -812,7 +955,8 @@
           ],
           "excepto": {}
         }
-      ]
+      ],
+      "desde": 1
     },
     {
       "tabla": "investment_trades",
@@ -824,43 +968,51 @@
         {
           "nombre": "investment_id",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "side",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "occurred_on",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "note",
           "tipo": "texto",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         },
         {
           "nombre": "quantity_e8",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "price_e8",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "fee_minor",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         }
       ],
       "referencias": {
         "investment_id": "investments"
       },
-      "natural": []
+      "natural": [],
+      "desde": 1
     },
     {
       "tabla": "assets",
@@ -872,46 +1024,55 @@
         {
           "nombre": "name",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "kind",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "value_minor",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "currency",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "acquired_on",
           "tipo": "texto",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         },
         {
           "nombre": "notes",
           "tipo": "texto",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         },
         {
           "nombre": "rented",
           "tipo": "booleano",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "archived",
           "tipo": "booleano",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         }
       ],
       "referencias": {},
-      "natural": []
+      "natural": [],
+      "desde": 1
     },
     {
       "tabla": "asset_entries",
@@ -923,33 +1084,39 @@
         {
           "nombre": "asset_id",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "kind",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "amount_minor",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "occurred_on",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "note",
           "tipo": "texto",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         }
       ],
       "referencias": {
         "asset_id": "assets"
       },
-      "natural": []
+      "natural": [],
+      "desde": 1
     },
     {
       "tabla": "notebook_clients",
@@ -961,26 +1128,31 @@
         {
           "nombre": "name",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "phone",
           "tipo": "texto",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         },
         {
           "nombre": "notes",
           "tipo": "texto",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         },
         {
           "nombre": "archived",
           "tipo": "booleano",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         }
       ],
       "referencias": {},
-      "natural": []
+      "natural": [],
+      "desde": 1
     },
     {
       "tabla": "notebook_deals",
@@ -992,58 +1164,69 @@
         {
           "nombre": "client_id",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "kind",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "description",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "total_minor",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "currency",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "interest_bp",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "installments",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "frequency_days",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "start_on",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "closed_at",
           "tipo": "texto",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         }
       ],
       "referencias": {
         "client_id": "notebook_clients"
       },
-      "natural": []
+      "natural": [],
+      "desde": 1
     },
     {
       "tabla": "notebook_payments",
@@ -1055,28 +1238,33 @@
         {
           "nombre": "deal_id",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "amount_minor",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "paid_on",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "note",
           "tipo": "texto",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         }
       ],
       "referencias": {
         "deal_id": "notebook_deals"
       },
-      "natural": []
+      "natural": [],
+      "desde": 1
     },
     {
       "tabla": "split_groups",
@@ -1088,26 +1276,31 @@
         {
           "nombre": "name",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "currency",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "kind",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "closed_at",
           "tipo": "texto",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         }
       ],
       "referencias": {},
-      "natural": []
+      "natural": [],
+      "desde": 1
     },
     {
       "tabla": "split_members",
@@ -1119,23 +1312,27 @@
         {
           "nombre": "group_id",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "name",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "is_me",
           "tipo": "booleano",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         }
       ],
       "referencias": {
         "group_id": "split_groups"
       },
-      "natural": []
+      "natural": [],
+      "desde": 1
     },
     {
       "tabla": "split_expenses",
@@ -1147,39 +1344,46 @@
         {
           "nombre": "group_id",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "payer_id",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "description",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "amount_minor",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "occurred_on",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "split_mode",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         }
       ],
       "referencias": {
         "group_id": "split_groups",
         "payer_id": "split_members"
       },
-      "natural": []
+      "natural": [],
+      "desde": 1
     },
     {
       "tabla": "split_shares",
@@ -1191,24 +1395,28 @@
         {
           "nombre": "expense_id",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "member_id",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "share_minor",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         }
       ],
       "referencias": {
         "expense_id": "split_expenses",
         "member_id": "split_members"
       },
-      "natural": []
+      "natural": [],
+      "desde": 1
     },
     {
       "tabla": "subscriptions",
@@ -1220,59 +1428,70 @@
         {
           "nombre": "name",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "amount_minor",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "currency",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "cycle",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "next_charge_on",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "trial_ends_on",
           "tipo": "texto",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         },
         {
           "nombre": "account_id",
           "tipo": "entero",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         },
         {
           "nombre": "category_id",
           "tipo": "entero",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         },
         {
           "nombre": "remind_days_before",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "cancelled_on",
           "tipo": "texto",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         }
       ],
       "referencias": {
         "account_id": "accounts",
         "category_id": "categories"
       },
-      "natural": []
+      "natural": [],
+      "desde": 1
     },
     {
       "tabla": "products",
@@ -1284,22 +1503,26 @@
         {
           "nombre": "name",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "brand",
           "tipo": "texto",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         },
         {
           "nombre": "unit",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "barcode",
           "tipo": "texto",
-          "nulo": true
+          "nulo": true,
+          "desde": 1
         }
       ],
       "referencias": {},
@@ -1318,7 +1541,8 @@
           ],
           "excepto": {}
         }
-      ]
+      ],
+      "desde": 1
     },
     {
       "tabla": "price_observations",
@@ -1330,43 +1554,51 @@
         {
           "nombre": "product_id",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "store",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "price_minor",
           "tipo": "entero",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "currency",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "quantity",
           "tipo": "real",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "observed_on",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "source",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         }
       ],
       "referencias": {
         "product_id": "products"
       },
-      "natural": []
+      "natural": [],
+      "desde": 1
     },
     {
       "tabla": "exchange_rates",
@@ -1378,27 +1610,32 @@
         {
           "nombre": "currency",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "base",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "rate",
           "tipo": "real",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "as_of",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         },
         {
           "nombre": "source",
           "tipo": "texto",
-          "nulo": false
+          "nulo": false,
+          "desde": 1
         }
       ],
       "referencias": {},
@@ -1411,7 +1648,594 @@
           ],
           "excepto": {}
         }
-      ]
+      ],
+      "desde": 1
+    },
+    {
+      "tabla": "future_decisions",
+      "entidad": "decision_futura",
+      "clave": "id",
+      "unico": false,
+      "publicar_si": null,
+      "columnas": [
+        {
+          "nombre": "plan",
+          "tipo": "entero",
+          "nulo": false,
+          "desde": 2
+        },
+        {
+          "nombre": "kind",
+          "tipo": "texto",
+          "nulo": false,
+          "desde": 2
+        },
+        {
+          "nombre": "template",
+          "tipo": "texto",
+          "nulo": false,
+          "desde": 2
+        },
+        {
+          "nombre": "title",
+          "tipo": "texto",
+          "nulo": true,
+          "desde": 2
+        },
+        {
+          "nombre": "currency",
+          "tipo": "texto",
+          "nulo": false,
+          "desde": 2
+        },
+        {
+          "nombre": "starts_on",
+          "tipo": "texto",
+          "nulo": false,
+          "desde": 2
+        },
+        {
+          "nombre": "months",
+          "tipo": "entero",
+          "nulo": false,
+          "desde": 2
+        },
+        {
+          "nombre": "price_minor",
+          "tipo": "entero",
+          "nulo": false,
+          "desde": 2
+        },
+        {
+          "nombre": "down_minor",
+          "tipo": "entero",
+          "nulo": false,
+          "desde": 2
+        },
+        {
+          "nombre": "annual_rate_bp",
+          "tipo": "entero",
+          "nulo": false,
+          "desde": 2
+        },
+        {
+          "nombre": "monthly_minor",
+          "tipo": "entero",
+          "nulo": false,
+          "desde": 2
+        },
+        {
+          "nombre": "once_minor",
+          "tipo": "entero",
+          "nulo": false,
+          "desde": 2
+        },
+        {
+          "nombre": "income_minor",
+          "tipo": "entero",
+          "nulo": false,
+          "desde": 2
+        },
+        {
+          "nombre": "share_bp",
+          "tipo": "entero",
+          "nulo": false,
+          "desde": 2
+        },
+        {
+          "nombre": "debt_id",
+          "tipo": "entero",
+          "nulo": true,
+          "desde": 2
+        },
+        {
+          "nombre": "enabled",
+          "tipo": "booleano",
+          "nulo": false,
+          "desde": 2
+        }
+      ],
+      "referencias": {
+        "debt_id": "debts"
+      },
+      "natural": [],
+      "desde": 2
+    },
+    {
+      "tabla": "future_assumptions",
+      "entidad": "supuestos_futuro",
+      "clave": "id",
+      "unico": true,
+      "publicar_si": null,
+      "columnas": [
+        {
+          "nombre": "currency",
+          "tipo": "texto",
+          "nulo": false,
+          "desde": 2
+        },
+        {
+          "nombre": "income_minor",
+          "tipo": "entero",
+          "nulo": true,
+          "desde": 2
+        },
+        {
+          "nombre": "expense_minor",
+          "tipo": "entero",
+          "nulo": true,
+          "desde": 2
+        },
+        {
+          "nombre": "variation_minor",
+          "tipo": "entero",
+          "nulo": true,
+          "desde": 2
+        },
+        {
+          "nombre": "yield_bp",
+          "tipo": "entero",
+          "nulo": false,
+          "desde": 2
+        }
+      ],
+      "referencias": {},
+      "natural": [
+        {
+          "columnas": [],
+          "excepto": {}
+        }
+      ],
+      "desde": 2
+    },
+    {
+      "tabla": "month_closes",
+      "entidad": "cierre_mes",
+      "clave": "id",
+      "unico": false,
+      "publicar_si": null,
+      "columnas": [
+        {
+          "nombre": "month",
+          "tipo": "texto",
+          "nulo": false,
+          "desde": 2
+        },
+        {
+          "nombre": "steps",
+          "tipo": "texto",
+          "nulo": false,
+          "desde": 2
+        },
+        {
+          "nombre": "closed_at",
+          "tipo": "texto",
+          "nulo": true,
+          "desde": 2
+        }
+      ],
+      "referencias": {},
+      "natural": [
+        {
+          "columnas": [
+            "month"
+          ],
+          "excepto": {}
+        }
+      ],
+      "desde": 2
+    },
+    {
+      "tabla": "finding_reviews",
+      "entidad": "aviso_revisado",
+      "clave": "id",
+      "unico": false,
+      "publicar_si": null,
+      "columnas": [
+        {
+          "nombre": "fingerprint",
+          "tipo": "texto",
+          "nulo": false,
+          "desde": 2
+        },
+        {
+          "nombre": "reviewed_on",
+          "tipo": "texto",
+          "nulo": false,
+          "desde": 2
+        }
+      ],
+      "referencias": {},
+      "natural": [
+        {
+          "columnas": [
+            "fingerprint"
+          ],
+          "excepto": {}
+        }
+      ],
+      "desde": 2
+    },
+    {
+      "tabla": "shop_profiles",
+      "entidad": "negocio",
+      "clave": "id",
+      "unico": true,
+      "publicar_si": null,
+      "columnas": [
+        {
+          "nombre": "name",
+          "tipo": "texto",
+          "nulo": false,
+          "desde": 2
+        },
+        {
+          "nombre": "contact",
+          "tipo": "texto",
+          "nulo": true,
+          "desde": 2
+        },
+        {
+          "nombre": "logo",
+          "tipo": "texto",
+          "nulo": true,
+          "desde": 2
+        },
+        {
+          "nombre": "currency",
+          "tipo": "texto",
+          "nulo": false,
+          "desde": 2
+        },
+        {
+          "nombre": "account_id",
+          "tipo": "entero",
+          "nulo": true,
+          "desde": 2
+        }
+      ],
+      "referencias": {
+        "account_id": "accounts"
+      },
+      "natural": [
+        {
+          "columnas": [],
+          "excepto": {}
+        }
+      ],
+      "desde": 2
+    },
+    {
+      "tabla": "shop_products",
+      "entidad": "articulo",
+      "clave": "id",
+      "unico": false,
+      "publicar_si": null,
+      "columnas": [
+        {
+          "nombre": "name",
+          "tipo": "texto",
+          "nulo": false,
+          "desde": 2
+        },
+        {
+          "nombre": "price_minor",
+          "tipo": "entero",
+          "nulo": false,
+          "desde": 2
+        },
+        {
+          "nombre": "cost_minor",
+          "tipo": "entero",
+          "nulo": true,
+          "desde": 2
+        },
+        {
+          "nombre": "currency",
+          "tipo": "texto",
+          "nulo": false,
+          "desde": 2
+        },
+        {
+          "nombre": "tracks_stock",
+          "tipo": "booleano",
+          "nulo": false,
+          "desde": 2
+        },
+        {
+          "nombre": "low_stock",
+          "tipo": "entero",
+          "nulo": false,
+          "desde": 2
+        },
+        {
+          "nombre": "photo",
+          "tipo": "texto",
+          "nulo": true,
+          "desde": 2
+        },
+        {
+          "nombre": "icon",
+          "tipo": "texto",
+          "nulo": false,
+          "desde": 2
+        },
+        {
+          "nombre": "sort_order",
+          "tipo": "entero",
+          "nulo": false,
+          "desde": 2
+        },
+        {
+          "nombre": "archived",
+          "tipo": "booleano",
+          "nulo": false,
+          "desde": 2
+        }
+      ],
+      "referencias": {},
+      "natural": [
+        {
+          "columnas": [
+            "name",
+            "currency"
+          ],
+          "excepto": {}
+        }
+      ],
+      "desde": 2
+    },
+    {
+      "tabla": "shop_stock_entries",
+      "entidad": "entrada_mercancia",
+      "clave": "id",
+      "unico": false,
+      "publicar_si": null,
+      "columnas": [
+        {
+          "nombre": "product_id",
+          "tipo": "entero",
+          "nulo": false,
+          "desde": 2
+        },
+        {
+          "nombre": "quantity",
+          "tipo": "entero",
+          "nulo": false,
+          "desde": 2
+        },
+        {
+          "nombre": "unit_cost_minor",
+          "tipo": "entero",
+          "nulo": true,
+          "desde": 2
+        },
+        {
+          "nombre": "occurred_on",
+          "tipo": "texto",
+          "nulo": false,
+          "desde": 2
+        },
+        {
+          "nombre": "note",
+          "tipo": "texto",
+          "nulo": true,
+          "desde": 2
+        }
+      ],
+      "referencias": {
+        "product_id": "shop_products"
+      },
+      "natural": [],
+      "desde": 2
+    },
+    {
+      "tabla": "shop_sales",
+      "entidad": "venta",
+      "clave": "id",
+      "unico": false,
+      "publicar_si": null,
+      "columnas": [
+        {
+          "nombre": "sold_at",
+          "tipo": "texto",
+          "nulo": false,
+          "desde": 2
+        },
+        {
+          "nombre": "currency",
+          "tipo": "texto",
+          "nulo": false,
+          "desde": 2
+        },
+        {
+          "nombre": "total_minor",
+          "tipo": "entero",
+          "nulo": false,
+          "desde": 2
+        },
+        {
+          "nombre": "discount_minor",
+          "tipo": "entero",
+          "nulo": false,
+          "desde": 2
+        },
+        {
+          "nombre": "method",
+          "tipo": "texto",
+          "nulo": false,
+          "desde": 2
+        },
+        {
+          "nombre": "client_id",
+          "tipo": "entero",
+          "nulo": true,
+          "desde": 2
+        },
+        {
+          "nombre": "deal_id",
+          "tipo": "entero",
+          "nulo": true,
+          "desde": 2
+        },
+        {
+          "nombre": "transaction_id",
+          "tipo": "entero",
+          "nulo": true,
+          "desde": 2
+        },
+        {
+          "nombre": "note",
+          "tipo": "texto",
+          "nulo": true,
+          "desde": 2
+        },
+        {
+          "nombre": "voided_at",
+          "tipo": "texto",
+          "nulo": true,
+          "desde": 2
+        }
+      ],
+      "referencias": {
+        "client_id": "notebook_clients",
+        "deal_id": "notebook_deals",
+        "transaction_id": "transactions"
+      },
+      "natural": [],
+      "desde": 2
+    },
+    {
+      "tabla": "shop_sale_items",
+      "entidad": "articulo_vendido",
+      "clave": "id",
+      "unico": false,
+      "publicar_si": null,
+      "columnas": [
+        {
+          "nombre": "sale_id",
+          "tipo": "entero",
+          "nulo": false,
+          "desde": 2
+        },
+        {
+          "nombre": "product_id",
+          "tipo": "entero",
+          "nulo": true,
+          "desde": 2
+        },
+        {
+          "nombre": "name",
+          "tipo": "texto",
+          "nulo": false,
+          "desde": 2
+        },
+        {
+          "nombre": "quantity",
+          "tipo": "entero",
+          "nulo": false,
+          "desde": 2
+        },
+        {
+          "nombre": "unit_price_minor",
+          "tipo": "entero",
+          "nulo": false,
+          "desde": 2
+        },
+        {
+          "nombre": "unit_cost_minor",
+          "tipo": "entero",
+          "nulo": true,
+          "desde": 2
+        }
+      ],
+      "referencias": {
+        "sale_id": "shop_sales",
+        "product_id": "shop_products"
+      },
+      "natural": [],
+      "desde": 2
+    },
+    {
+      "tabla": "shop_day_closes",
+      "entidad": "caja_dia",
+      "clave": "id",
+      "unico": false,
+      "publicar_si": null,
+      "columnas": [
+        {
+          "nombre": "day",
+          "tipo": "texto",
+          "nulo": false,
+          "desde": 2
+        },
+        {
+          "nombre": "currency",
+          "tipo": "texto",
+          "nulo": false,
+          "desde": 2
+        },
+        {
+          "nombre": "opening_minor",
+          "tipo": "entero",
+          "nulo": false,
+          "desde": 2
+        },
+        {
+          "nombre": "expected_minor",
+          "tipo": "entero",
+          "nulo": false,
+          "desde": 2
+        },
+        {
+          "nombre": "counted_minor",
+          "tipo": "entero",
+          "nulo": false,
+          "desde": 2
+        },
+        {
+          "nombre": "note",
+          "tipo": "texto",
+          "nulo": true,
+          "desde": 2
+        },
+        {
+          "nombre": "closed_at",
+          "tipo": "texto",
+          "nulo": false,
+          "desde": 2
+        }
+      ],
+      "referencias": {},
+      "natural": [
+        {
+          "columnas": [
+            "day"
+          ],
+          "excepto": {}
+        }
+      ],
+      "desde": 2
     }
   ]
 }
